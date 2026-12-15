@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-    <title>Retailer Enrollment Sheet 2026--ben</title>
+    <title>Retailer Enrollment Sheet 2026</title>
     <style>
         /* [STYLES REMAIN EXACTLY THE SAME AS ORIGINAL] */
         * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -802,6 +802,16 @@
                     </td>
                 </tr>
                 <tr>
+                    <td class="left">Retailer WhatsApp No</td>
+                    <td>
+                        <div class="input-wrapper">
+                            <input type="tel" id="whatsappNo" placeholder="10-digit WhatsApp number" maxlength="10" data-validation="phone" inputmode="numeric">
+                            <div class="input-hint">Optional, 10 digits</div>
+                            <div class="error-message" id="whatsappNo-error">Enter valid 10-digit number</div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
                     <td class="left">FSE Contact<span class="required-star">*</span></td>
                     <td>
                         <div class="input-wrapper">
@@ -827,11 +837,11 @@
         <div class="tier-section">
             <label class="tier-btn tier-platinum">
                 <input type="radio" name="tier" id="chckPlat" value="platinum">
-                <span>Trident</span>
+                <span>C75</span>
             </label>
             <label class="tier-btn tier-gold">
                 <input type="radio" name="tier" id="chckGold" value="gold">
-                <span>Non-Trident</span>
+                <span>Non C75</span>
             </label>
             <!-- <label class="tier-btn tier-executive">
                 <input type="radio" name="tier" id="chckExec" value="executive">
@@ -921,6 +931,7 @@
                 <tr class="section-title"><td colspan="3">NEW CUSTOMER AQUICISITION</td></tr>
                 <tr><th>FRC</th><th>Non-MNP</th><th>MNP</th></tr>
                 <tr><td>349</td><td>135</td><td>235</td></tr>
+                <tr><td>399</td><td>130 (10 + 120)</td><td>260</td></tr>
                 <tr><td colspan="3" style="text-align: center; font-weight: 600;">SIM SWAP – Rs.50 Per SIM SWAP</td></tr>
             </table>
         </div>
@@ -1009,7 +1020,7 @@
     // =============================================
     //  CONFIGURATION & GLOBALS
     // =============================================
-    const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz5asUedKfwV3b6fQ0d1jq7REHOo1HGvsuyb-zZP_KFQ38dMSPSi9IxbirDPumYb6ZCsA/exec';
+    const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyvf9l6G_ybXvOAg1mVb3PQlAvGaTrsZrzN56if97JiKUlGAzVd5SLvPIeR7gm61-q_2g/exec';
     
     let capturedPhoto = null;
     let geoLocation = null;
@@ -1018,6 +1029,12 @@
     let photoTimestamp = null;
     let selectedTier = null;
     let originalFile = null;
+
+    function getTierDisplayName() {
+        if (selectedTier === 'platinum') return 'C75';
+        if (selectedTier === 'gold') return 'Non C75';
+        return selectedTier ? selectedTier.toUpperCase() : '';
+    }
 
     function checkReadyForSubmit() {
         document.getElementById('submitBtn').disabled = !(
@@ -1053,7 +1070,7 @@
     function validateField(input) {
         const validationType = input.dataset.validation;
         const value = input.value.trim();
-        const errorElement = document.ById(`${input.id}-error`);
+        const errorElement = document.getElementById(`${input.id}-error`);
         
         let isValid = true;
         let errorMessage = '';
@@ -1294,6 +1311,17 @@
             lapuNo.addEventListener('input', () => {
                 if (lapuNo.classList.contains('invalid') || lapuNo.value.length === 10) {
                     validateField(lapuNo);
+                }
+            });
+        }
+
+        const whatsappNo = document.getElementById('whatsappNo');
+        if (whatsappNo) {
+            restrictToNumbers(whatsappNo);
+            whatsappNo.addEventListener('blur', () => validateField(whatsappNo));
+            whatsappNo.addEventListener('input', () => {
+                if (whatsappNo.classList.contains('invalid') || whatsappNo.value.length === 10) {
+                    validateField(whatsappNo);
                 }
             });
         }
@@ -1968,6 +1996,30 @@ function updateGrossRowStyling(slabInfo, mnpCount) {
     document.getElementById('totalAmount').textContent = `Total Amount Rs. ${Math.round(total).toLocaleString('en-IN')}`;
 }
 
+    async function compressPhoto(file) {
+        const objectUrl = URL.createObjectURL(file);
+        try {
+            const image = new Image();
+            await new Promise((resolve, reject) => {
+                image.onload = resolve;
+                image.onerror = () => reject(new Error('Could not decode the selected photo.'));
+                image.src = objectUrl;
+            });
+
+            const maxDimension = 1600;
+            const scale = Math.min(1, maxDimension / Math.max(image.naturalWidth, image.naturalHeight));
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.round(image.naturalWidth * scale);
+            canvas.height = Math.round(image.naturalHeight * scale);
+            const context = canvas.getContext('2d');
+            if (!context) throw new Error('Photo compression is not available in this browser.');
+            context.drawImage(image, 0, 0, canvas.width, canvas.height);
+            return canvas.toDataURL('image/jpeg', 0.78);
+        } finally {
+            URL.revokeObjectURL(objectUrl);
+        }
+    }
+
     // =============================================
     // CAMERA CAPTURE HANDLER (iOS COMPATIBLE)
     // =============================================
@@ -2041,7 +2093,14 @@ function updateGrossRowStyling(slabInfo, mnpCount) {
             const reader = new FileReader();
             
             reader.onload = async function(e) {
-                capturedPhoto = e.target.result;
+                try {
+                    capturedPhoto = await compressPhoto(file);
+                } catch (error) {
+                    loading.style.display = 'none';
+                    showToast(`❌ ${error.message}`, 'error');
+                    if (input.parentNode) document.body.removeChild(input);
+                    return;
+                }
                 photoTimestamp = new Date().toLocaleString('en-IN');
                 
                 const photoPreview = document.getElementById('photoPreview');
@@ -2149,6 +2208,7 @@ function updateGrossRowStyling(slabInfo, mnpCount) {
         return {
             outletName: document.getElementById('outletName').value || '',
             lapuNo: document.getElementById('lapuNo').value || '',
+            whatsappNo: document.getElementById('whatsappNo').value || '',
             fseContact: document.getElementById('fseContact').value || '',
             tsmContact: document.getElementById('tsmContact').value || '',
             dsrCount: document.getElementById('dsrCount').value || '0',
@@ -2171,6 +2231,7 @@ function updateGrossRowStyling(slabInfo, mnpCount) {
             simexAmount: document.getElementById('simexAmount').value || '0',
             totalAmount: document.getElementById('totalAmount').textContent.replace('Total Amount Rs. ', ''),
             tier: selectedTier || '',
+            retailerType: getTierDisplayName(),
             dsrTarget: document.getElementById('dsrTarget').value || '0',
             mnpTarget: document.getElementById('mnpTarget').value || '0',
             totalTarget: document.getElementById('totalTarget').value || '0',
@@ -2219,24 +2280,39 @@ function updateGrossRowStyling(slabInfo, mnpCount) {
     
     try {
         const formData = collectFormData();
-        await fetch(GOOGLE_SCRIPT_URL, {
+        const response = await fetch(GOOGLE_SCRIPT_URL, {
             method: 'POST',
-            mode: 'no-cors',
             headers: { 'Content-Type': 'text/plain' },
             body: JSON.stringify(formData)
         });
+        const responseText = await response.text();
+        let result;
+        try {
+            result = JSON.parse(responseText);
+        } catch (parseError) {
+            if (response.url.includes('accounts.google.com') || /^\s*</.test(responseText)) {
+                throw new Error('Apps Script returned a Google sign-in page. Redeploy the web app with Execute as: Me and Who has access: Anyone, then use its /exec URL.');
+            }
+            throw new Error('Apps Script returned an invalid response. Check the deployed version and execution logs.');
+        }
+        if (!response.ok || result.result !== 'success') {
+            throw new Error(result.message || `Server returned HTTP ${response.status}.`);
+        }
         
         loading.style.display = 'none';
         submitBtn.disabled = false;
         submitBtn.textContent = '✅ Submitted!';
-        showToast(`✅ Enrollment submitted successfully!`, 'success', 6000);
+        showToast(`✅ Saved to Server successfully!`, 'success', 5000);
+        if (result.photoWarning) {
+            showToast(`⚠️ Record saved, but photo upload failed: ${result.photoWarning}`, 'warning', 8000);
+        }
         
         setTimeout(() => { submitBtn.textContent = 'Submit Data'; }, 3000);
     } catch (error) {
         loading.style.display = 'none';
         submitBtn.disabled = false;
         submitBtn.textContent = 'Submit Data';
-        showToast('❌ Error submitting. Please try again.', 'error');
+        showToast(`❌ Save failed: ${error.message || 'Please try again.'}`, 'error', 8000);
     }
 });
     function autoCalcTotalTarget() {
@@ -2377,7 +2453,7 @@ function updateGrossRowStyling(slabInfo, mnpCount) {
             pdf.setFont('helvetica', 'normal');
             pdf.text(subtitle, pageWidth / 2, 17, { align: 'center' });
             if (selectedTier) {
-                const badgeText = selectedTier.toUpperCase();
+                const badgeText = getTierDisplayName();
                 const badgeWidth = 28;
                 pdf.setFillColor(...palette.badge);
                 pdf.roundedRect(pageWidth - margin - badgeWidth, 5, badgeWidth, 8, 2, 2, 'F');
@@ -2569,6 +2645,7 @@ function updateGrossRowStyling(slabInfo, mnpCount) {
         yPos = addSectionTitle('RETAILER INFORMATION', yPos);
         yPos = addTableRow('Outlet Name', document.getElementById('outletName').value || '-', yPos);
         yPos = addTableRow('Lapu No', document.getElementById('lapuNo').value || '-', yPos);
+        yPos = addTableRow('Retailer WhatsApp No', document.getElementById('whatsappNo').value || '-', yPos);
         yPos = addTableRow('FSE Contact No', document.getElementById('fseContact').value || '-', yPos);
         yPos = addTableRow('TSM/SE Contact No', document.getElementById('tsmContact').value || '-', yPos);
         yPos += 3;
@@ -2644,12 +2721,12 @@ function updateGrossRowStyling(slabInfo, mnpCount) {
             pdf.setTextColor(...palette.darkText);
             pdf.setFontSize(6);
             pdf.setFont('helvetica', 'bold');
-            pdf.text(selectedTier.toUpperCase() + ' TIER ENROLLMENT', pageWidth - margin, yPos + 1, { align: 'right' });
+            pdf.text(getTierDisplayName() + ' TIER ENROLLMENT', pageWidth - margin, yPos + 1, { align: 'right' });
         }
         
         // --- 3. OUTPUT & SHARE ---
         const outlet = document.getElementById('outletName').value || 'Retailer';
-        const tierSuffix = selectedTier ? '_' + selectedTier.toUpperCase() : '';
+        const tierSuffix = selectedTier ? '_' + getTierDisplayName().replace(/\s+/g, '_') : '';
         const dateStr = new Date().toISOString().slice(0, 10);
         const filename = `Enrollment_${outlet.replace(/[^a-zA-Z0-9]/g, '_')}${tierSuffix}_${dateStr}.pdf`;
 
