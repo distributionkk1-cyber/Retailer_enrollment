@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
     <title>Retailer Enrollment Sheet 2026</title>
     <style>
+        /* [STYLES REMAIN EXACTLY THE SAME AS ORIGINAL] */
         * { box-sizing: border-box; margin: 0; padding: 0; }
         
         body { 
@@ -19,12 +19,16 @@
             transition: background 0.8s ease;
         }
         
-        body.tier-c75 {
+        body.tier-platinum {
             background: linear-gradient(135deg, #C9A0A0 0%, #B08585 30%, #9A7070 60%, #f5f0f0 85%, #fdfafa 100%);
         }
         
-        body.tier-non-c75 {
+        body.tier-gold {
             background: linear-gradient(135deg, #D4A574 0%, #C49460 30%, #B5854F 60%, #f8f5f0 85%, #fdfaf8 100%);
+        }
+        
+        body.tier-executive {
+            background: linear-gradient(135deg, #E05555 0%, #D04545 30%, #C03535 60%, #f8f0f0 85%, #fdfafa 100%);
         }
         
         .container { 
@@ -252,16 +256,22 @@
             color: #ffffff;
         }
         
-        body.tier-c75 .total-amount {
+        body.tier-platinum .total-amount {
             background: linear-gradient(135deg, rgba(180, 130, 130, 0.95), rgba(155, 110, 110, 0.95));
             box-shadow: 0 10px 25px rgba(180, 130, 130, 0.3);
             color: #ffffff;
         }
         
-        body.tier-non-c75 .total-amount {
+        body.tier-gold .total-amount {
             background: linear-gradient(135deg, rgba(200, 150, 100, 0.95), rgba(180, 130, 80, 0.95));
             box-shadow: 0 10px 25px rgba(200, 150, 100, 0.3);
             color: #ffffff;
+        }
+        
+        body.tier-executive .total-amount {
+            background: linear-gradient(135deg, rgba(225, 90, 90, 0.95), rgba(210, 75, 75, 0.95));
+            box-shadow: 0 10px 25px rgba(225, 90, 90, 0.3);
+            color: #fff;
         }
         
         .tier-section {
@@ -286,7 +296,7 @@
             position: relative;
             overflow: hidden;
             flex: 1;
-            min-width: 110px; 
+            min-width: 90px; 
             justify-content: center;
             border: 1px solid rgba(220, 87, 87, 0.2);
             background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(250, 248, 248, 0.95));
@@ -307,25 +317,35 @@
             margin: 0;
         }
         
-        .tier-c75 { border-color: rgba(180, 130, 130, 0.3); }
-        .tier-c75.active {
+        .tier-platinum { border-color: rgba(180, 130, 130, 0.3); }
+        .tier-platinum.active {
             background: linear-gradient(135deg, rgba(180, 130, 130, 0.95), rgba(155, 110, 110, 0.95));
             box-shadow: 0 10px 25px rgba(180, 130, 130, 0.4);
             transform: translateY(-3px);
             border-color: rgba(180, 130, 130, 0.6);
             color: #ffffff;
         }
-        .tier-c75 input[type="radio"] { accent-color: #B48282; }
+        .tier-platinum input[type="radio"] { accent-color: #B48282; }
         
-        .tier-non-c75 { border-color: rgba(200, 150, 100, 0.3); }
-        .tier-non-c75.active {
+        .tier-gold { border-color: rgba(200, 150, 100, 0.3); }
+        .tier-gold.active {
             background: linear-gradient(135deg, rgba(200, 150, 100, 0.95), rgba(180, 130, 80, 0.95));
             box-shadow: 0 10px 25px rgba(200, 150, 100, 0.4);
             transform: translateY(-3px);
             border-color: rgba(200, 150, 100, 0.6);
             color: #ffffff;
         }
-        .tier-non-c75 input[type="radio"] { accent-color: #C89664; }
+        .tier-gold input[type="radio"] { accent-color: #C89664; }
+        
+        .tier-executive { border-color: rgba(225, 90, 90, 0.3); }
+        .tier-executive.active {
+            background: linear-gradient(135deg, rgba(225, 90, 90, 0.95), rgba(210, 75, 75, 0.95));
+            box-shadow: 0 10px 25px rgba(225, 90, 90, 0.4);
+            transform: translateY(-3px);
+            border-color: rgba(225, 90, 90, 0.6);
+            color: #fff;
+        }
+        .tier-executive input[type="radio"] { accent-color: #E15A5A; }
         
         .action-buttons {
             display: flex;
@@ -379,22 +399,31 @@
         
         .pdf-btn { min-width: 90px; }
         
-        body.tier-c75 .btn {
+        body.tier-platinum .btn {
             background: linear-gradient(135deg, rgba(180, 130, 130, 0.95), rgba(155, 110, 110, 0.95));
             box-shadow: 0 6px 16px rgba(180, 130, 130, 0.3);
             color: #ffffff;
         }
-        body.tier-c75 .btn:hover {
+        body.tier-platinum .btn:hover {
             box-shadow: 0 10px 25px rgba(180, 130, 130, 0.5);
         }
         
-        body.tier-non-c75 .btn {
+        body.tier-gold .btn {
             background: linear-gradient(135deg, rgba(200, 150, 100, 0.95), rgba(180, 130, 80, 0.95));
             box-shadow: 0 6px 16px rgba(200, 150, 100, 0.3);
             color: #ffffff;
         }
-        body.tier-non-c75 .btn:hover {
+        body.tier-gold .btn:hover {
             box-shadow: 0 10px 25px rgba(200, 150, 100, 0.5);
+        }
+        
+        body.tier-executive .btn {
+            background: linear-gradient(135deg, rgba(225, 90, 90, 0.95), rgba(210, 75, 75, 0.95));
+            box-shadow: 0 6px 16px rgba(225, 90, 90, 0.3);
+            color: #fff;
+        }
+        body.tier-executive .btn:hover {
+            box-shadow: 0 10px 25px rgba(225, 90, 90, 0.5);
         }
         
         .photo-section {
@@ -428,9 +457,17 @@
             color: #5a2020;
         }
         
-        .geo-info.exif-source { border-left-color: #28a745; }
-        .geo-info.device-source { border-left-color: #fd7e14; }
-        .geo-info.no-source { border-left-color: #dc3545; }
+        .geo-info.exif-source {
+            border-left-color: #28a745;
+        }
+        
+        .geo-info.device-source {
+            border-left-color: #fd7e14;
+        }
+        
+        .geo-info.no-source {
+            border-left-color: #dc3545;
+        }
         
         .geo-info small {
             color: rgba(90, 32, 32, 0.7);
@@ -447,10 +484,25 @@
             text-transform: uppercase;
         }
         
-        .geo-badge.exif { background: linear-gradient(135deg, #28a745, #20c997); color: white; }
-        .geo-badge.device { background: linear-gradient(135deg, #fd7e14, #e67e22); color: white; }
-        .geo-badge.none { background: linear-gradient(135deg, #dc3545, #c82333); color: white; }
-        .geo-badge.ip { background: linear-gradient(135deg, #fd7e14, #e67e22); color: white; }
+        .geo-badge.exif {
+            background: linear-gradient(135deg, #28a745, #20c997);
+            color: white;
+        }
+        
+        .geo-badge.device {
+            background: linear-gradient(135deg, #fd7e14, #e67e22);
+            color: white;
+        }
+        
+        .geo-badge.none {
+            background: linear-gradient(135deg, #dc3545, #c82333);
+            color: white;
+        }
+        
+        .geo-badge.ip {
+            background: linear-gradient(135deg, #fd7e14, #e67e22);
+            color: white;
+        }
         
         .ip-source {
             border-left: 3px solid #fd7e14 !important;
@@ -532,10 +584,21 @@
             box-shadow: 0 6px 20px rgba(0,0,0,0.3);
         }
         
-        .toast.success { background: linear-gradient(135deg, #28a745, #20c997); }
-        .toast.error { background: linear-gradient(135deg, #ff0019, #ff0019); }
-        .toast.info { background: linear-gradient(135deg, #17a2b8, #138496); }
-        .toast.warning { background: linear-gradient(135deg, #fd7e14, #e67e22); }
+        .toast.success {
+            background: linear-gradient(135deg, #28a745, #20c997);
+        }
+        
+        .toast.error {
+            background: linear-gradient(135deg, #ff0019, #ff0019);
+        }
+        
+        .toast.info {
+            background: linear-gradient(135deg, #17a2b8, #138496);
+        }
+        
+        .toast.warning {
+            background: linear-gradient(135deg, #fd7e14, #e67e22);
+        }
         
         @keyframes slideIn {
             from { transform: translateY(-100%); opacity: 0; }
@@ -543,7 +606,9 @@
         }
         
         /* SLAB TABLE STYLES */
-        .slab-table tr { transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+        .slab-table tr {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
 
         .slab-table tr.active-slab {
             background: linear-gradient(135deg, rgba(40, 167, 69, 0.25), rgba(40, 167, 69, 0.15)) !important;
@@ -555,7 +620,9 @@
             font-weight: 700 !important;
         }
 
-        .slab-table tr.inactive-slab { opacity: 0.5; }
+        .slab-table tr.inactive-slab {
+            opacity: 0.5;
+        }
 
         .slab-table tr.next-slab {
             background: linear-gradient(135deg, rgba(253, 126, 20, 0.15), rgba(253, 126, 20, 0.08)) !important;
@@ -569,7 +636,9 @@
             margin-left: 4px;
         }
 
-        .gross-row { position: relative; }
+        .gross-row {
+            position: relative;
+        }
 
         .gross-row.has-slab {
             background: linear-gradient(135deg, rgba(40, 167, 69, 0.15), rgba(40, 167, 69, 0.08)) !important;
@@ -664,7 +733,9 @@
             padding: 2px 0;
         }
         
-        .validation-summary li::before { content: '⚠️ '; }
+        .validation-summary li::before {
+            content: '⚠️ ';
+        }
         
         /* Table scroll wrapper for horizontal scroll */
         .table-scroll {
@@ -689,6 +760,7 @@
             cursor: not-allowed;
             opacity: 0.6;
         }
+
     </style>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
@@ -723,7 +795,7 @@
                     <td class="left">Lapu No<span class="required-star">*</span></td>
                     <td>
                         <div class="input-wrapper">
-                            <input type="tel" id="lapuNo" placeholder="10-digit LAPU number" maxlength="10" data-validation="phone" required inputmode="numeric">
+                            <input type="tel" id="lapuNo" placeholder="10-digit LAPU number" maxlength="10" data-validation="phone" required>
                             <div class="input-hint">10 digits only</div>
                             <div class="error-message" id="lapuNo-error">Enter valid 10-digit number</div>
                         </div>
@@ -751,26 +823,28 @@
                 </tr>
             </table>
         </div>
-
-        <!-- Category Selection (C75 / Non-C75) -->
+        <!-- Tier Selection -->
         <div class="tier-section">
-            <label class="tier-btn tier-c75">
-                <input type="radio" name="tier" id="chckC75" value="C75">
-                <span>C75</span>
+            <label class="tier-btn tier-platinum">
+                <input type="radio" name="tier" id="chckPlat" value="platinum">
+                <span>Platinum</span>
             </label>
-            <label class="tier-btn tier-non-c75">
-                <input type="radio" name="tier" id="chckNonC75" value="Non-C75">
-                <span>Non-C75</span>
+            <label class="tier-btn tier-gold">
+                <input type="radio" name="tier" id="chckGold" value="gold">
+                <span>Gold</span>
             </label>
+            <!-- <label class="tier-btn tier-executive">
+                <input type="radio" name="tier" id="chckExec" value="executive">
+                <span>Executive</span>
+            </label> -->
         </div>
-
         <!-- Validation Summary -->
         <div class="validation-summary" id="validationSummary">
             <h4>⚠️ Please fix the following errors:</h4>
             <ul id="validationErrors"></ul>
         </div>
         
-        <!-- Competitor Data & Airtel Gross -->
+        <!-- HIDDEN SECTIONS START (Competitor Data & Airtel Gross) -->
         <div class="form-section" id="exclude-competitor">
             <div class="table-scroll">
                 <table class="form-table">
@@ -808,6 +882,7 @@
                 </table>
             </div>
         </div>
+        <!-- HIDDEN SECTIONS END -->
 
         <!-- Margin Calculations -->
         <div class="form-section">
@@ -831,7 +906,7 @@
             <table class="form-table">
                 <tr class="section-title"><td colspan="3">RECHARGE COMMISSION</td></tr>
                 <tr><th>Scheme</th><th>Margin</th><th>Gate</th></tr>
-                <tr><td class="left">Base Margins</td><td>3%</td><td>-</td></tr>
+                <tr><td class="left">Base Margins for Mobility & DTH</td><td>3%</td><td>-</td></tr>
                 <tr><td class="left">MNP Participation</td><td>1.40%</td><td>1 MNP/Day</td></tr>
                 <tr><td class="left">WIFI Participation</td><td>1.50%</td><td>1 WIFI/Day</td></tr>
                 <tr class="highlight"><td class="left">Total Margin</td><td>6.80%</td><td>-</td></tr>
@@ -841,7 +916,7 @@
         <!-- OTF Section -->
         <div class="form-section">
             <table class="form-table">
-                <tr class="section-title"><td colspan="3">NEW CUSTOMER ACQUISITION</td></tr>
+                <tr class="section-title"><td colspan="3">NEW CUSTOMER AQUICISITION</td></tr>
                 <tr><th>FRC</th><th>Non-MNP</th><th>MNP</th></tr>
                 <tr><td>349</td><td>135</td><td>235</td></tr>
                 <tr><td colspan="3" style="text-align: center; font-weight: 600;">SIM SWAP – Rs.50 Per SIM SWAP</td></tr>
@@ -861,7 +936,7 @@
                     <td><input type="text" id="grossAmount" readonly class="total-display slab-highlight"></td>
                 </tr>
                 <tr>
-                    <td class="left" colspan="3">
+                    <td class="left" colspan='3'>
                         <span id="slabBadge" class="slab-badge inactive">No Slab</span>
                         <br>
                         <span class="auto-label" id="slabLabel">Slab Rate × MNP Count</span>
@@ -879,6 +954,7 @@
         <div class="total-amount" id="totalAmount">Total Amount Rs. 0</div>
 
         <!-- HIDDEN SECTIONS START (Targets & Slab Table) -->
+        <!-- These are kept in code but hidden with CSS so JS variables don't crash -->
         <div class="form-section" id="exclude-targets" style="display:none;">
             <div class="table-scroll">
                 <table class="form-table">
@@ -899,7 +975,7 @@
                 <tr id="slab-10"><td>10</td><td>₹75/MNP</td></tr>
                 <tr id="slab-20"><td>20</td><td>₹125/MNP</td></tr>
                 <tr id="slab-30"><td>30</td><td>₹150/MNP</td></tr>
-                <tr id="slab-40"><td>40+</td><td>₹200/MNP</td></tr>
+                <tr id="slab-50"><td>40+</td><td>₹200/MNP</td></tr>
             </table>
         </div>
         <!-- HIDDEN SECTIONS END -->
@@ -925,9 +1001,9 @@
 
 <script>
     // =============================================
-    // CONFIGURATION & GLOBALS
+    //  CONFIGURATION & GLOBALS
     // =============================================
-    const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwbll1vk3kW50t0jRapQOmAWHyGAPpvVejGZHU7FEcfGh9qNu5vbrBEb_GNpaj5Wki4XQ/exec';
+    const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxOeJR1nBbMWZairQh6RrmxkOKmnQyZEnWUwUlQ72VJ9cQ0TmKLlBd0bedcW9K4sRmRLw/exec';
     
     let capturedPhoto = null;
     let geoLocation = null;
@@ -1011,11 +1087,55 @@
         return isValid;
     }
 
+    function validateAllFields() {
+        const requiredFields = [
+            { id: 'outletName', label: 'Outlet Name' },
+            { id: 'lapuNo', label: 'Outlet Lapu No' },
+            { id: 'fseContact', label: 'FSE Contact No' },
+            { id: 'tsmContact', label: 'TSM/SE Contact No' }
+        ];
+
+        const errors = [];
+        let allValid = true;
+
+        requiredFields.forEach(field => {
+            const input = document.getElementById(field.id);
+            if (input) {
+                const value = input.value.trim();
+                const isValid = validateField(input);
+                
+                if (!isValid) {
+                    allValid = false;
+                    if (!value) {
+                        errors.push(`${field.label} is required`);
+                    } else {
+                        const validationType = input.dataset.validation;
+                        if (validationType && validationRules[validationType]) {
+                            errors.push(`${field.label}: ${validationRules[validationType].message}`);
+                        }
+                    }
+                }
+            }
+        });
+
+        const summary = document.getElementById('validationSummary');
+        const errorList = document.getElementById('validationErrors');
+        
+        if (errors.length > 0) {
+            errorList.innerHTML = errors.map(e => `<li>${e}</li>`).join('');
+            summary.classList.add('show');
+        } else {
+            summary.classList.remove('show');
+        }
+
+        return allValid;
+    }
+
     // =============================================
     // INPUT RESTRICTION FUNCTIONS
     // =============================================
     function restrictToAlphabets(input) {
-        input.addEventListener('input', function() {
+        input.addEventListener('input', function(e) {
             const cursorPos = this.selectionStart;
             const oldValue = this.value;
             this.value = this.value.replace(/[^A-Za-z0-9\s]/g, '');
@@ -1058,12 +1178,17 @@
             }
         }
         
-        input.addEventListener('input', function() {
+        input.addEventListener('input', function(e) {
+            const cursorPos = this.selectionStart;
+            const oldValue = this.value;
             this.value = this.value.replace(/[^0-9]/g, '');
+            
             if (this.value.length > 10) {
                 this.value = this.value.slice(0, 10);
             }
+            
             updateCounter();
+            
             if (this.value.length === 10) {
                 validateField(this);
             }
@@ -1097,6 +1222,28 @@
         updateCounter();
     }
 
+    function restrictToAlphanumeric(input) {
+        input.addEventListener('input', function(e) {
+            const cursorPos = this.selectionStart;
+            const oldValue = this.value;
+            this.value = this.value.replace(/[^A-Za-z0-9\s\-]/g, '');
+        });
+        
+        input.addEventListener('keypress', function(e) {
+            const char = String.fromCharCode(e.keyCode || e.which);
+            if (!/[A-Za-z0-9\s\-]/.test(char)) {
+                e.preventDefault();
+            }
+        });
+        
+        input.addEventListener('paste', function(e) {
+            e.preventDefault();
+            const pastedText = (e.clipboardData || window.clipboardData).getData('text');
+            const cleanedText = pastedText.replace(/[^A-Za-z0-9\s\-]/g, '');
+            document.execCommand('insertText', false, cleanedText);
+        });
+    }
+
     // =============================================
     // INITIALIZE VALIDATIONS
     // =============================================
@@ -1112,18 +1259,38 @@
             });
         }
 
-        ['fseContact', 'tsmContact', 'lapuNo'].forEach(id => {
-            const el = document.getElementById(id);
-            if (el) {
-                restrictToNumbers(el);
-                el.addEventListener('blur', () => validateField(el));
-                el.addEventListener('input', () => {
-                    if (el.classList.contains('invalid') || el.value.length === 10) {
-                        validateField(el);
-                    }
-                });
-            }
-        });
+        const fseContact = document.getElementById('fseContact');
+        if (fseContact) {
+            restrictToNumbers(fseContact);
+            fseContact.addEventListener('blur', () => validateField(fseContact));
+            fseContact.addEventListener('input', () => {
+                if (fseContact.classList.contains('invalid') || fseContact.value.length === 10) {
+                    validateField(fseContact);
+                }
+            });
+        }
+
+        const tsmContact = document.getElementById('tsmContact');
+        if (tsmContact) {
+            restrictToNumbers(tsmContact);
+            tsmContact.addEventListener('blur', () => validateField(tsmContact));
+            tsmContact.addEventListener('input', () => {
+                if (tsmContact.classList.contains('invalid') || tsmContact.value.length === 10) {
+                    validateField(tsmContact);
+                }
+            });
+        }
+
+        const lapuNo = document.getElementById('lapuNo');
+        if (lapuNo) {
+            restrictToNumbers(lapuNo);
+            lapuNo.addEventListener('blur', () => validateField(lapuNo));
+            lapuNo.addEventListener('input', () => {
+                if (lapuNo.classList.contains('invalid') || lapuNo.value.length === 10) {
+                    validateField(lapuNo);
+                }
+            });
+        }
     }
 
     // =============================================
@@ -1257,6 +1424,7 @@
                 ${gpsData.timestamp ? `<strong>Photo Time:</strong> ${gpsData.timestamp}<br>` : ''}
                 <small>Location extracted directly from photo metadata (${gpsData.method})</small>
             `;
+            
         } else if (source === 'device' && gpsData) {
             geoLocation = `${gpsData.latitude}, ${gpsData.longitude}`;
             geoSource = gpsData.method || 'Device GPS';
@@ -1272,6 +1440,7 @@
                 <strong>Time:</strong> ${new Date().toLocaleString('en-IN')}<br>
                 <small>Precise location captured successfully</small>
             `;
+            
         } else {
             geoLocation = null;
             geoSource = null;
@@ -1281,7 +1450,7 @@
             geoInfo.innerHTML = `
                 <strong>📍 Location:</strong>
                 <span class="geo-badge none">NOT CAPTURED</span><br><br>
-                <small>Location not captured.<br>
+                <small> Location not captured.<br>
                 <strong>Please ensure location permission is enabled.</strong></small>
             `;
         }
@@ -1298,7 +1467,10 @@
     function extractGPSFromImage(file) {
         return new Promise((resolve) => {
             const device = getDeviceInfo();
+            console.log('Device:', device);
+            
             if (device.isIOS) {
+                console.log('iOS detected - skipping EXIF extraction');
                 resolve(null);
                 return;
             }
@@ -1308,13 +1480,19 @@
                     if (result) {
                         resolve(result);
                     } else {
-                        extractManually(file).then(manualResult => resolve(manualResult));
+                        extractManually(file).then(manualResult => {
+                            resolve(manualResult);
+                        });
                     }
                 }).catch(() => {
-                    extractManually(file).then(manualResult => resolve(manualResult));
+                    extractManually(file).then(manualResult => {
+                        resolve(manualResult);
+                    });
                 });
             } else {
-                extractManually(file).then(result => resolve(result));
+                extractManually(file).then(result => {
+                    resolve(result);
+                });
             }
         });
     }
@@ -1369,7 +1547,11 @@
                 };
                 
                 img.src = objectUrl;
-                setTimeout(() => URL.revokeObjectURL(objectUrl), 10000);
+                
+                setTimeout(() => {
+                    URL.revokeObjectURL(objectUrl);
+                }, 10000);
+                
             } catch (e) {
                 resolve(null);
             }
@@ -1378,7 +1560,9 @@
 
     function convertToDecimal(dmsArray, ref) {
         if (!dmsArray || dmsArray.length < 3) return 0;
+        
         let degrees, minutes, seconds;
+        
         if (typeof dmsArray[0] === 'object' && dmsArray[0].numerator !== undefined) {
             degrees = dmsArray[0].numerator / dmsArray[0].denominator;
             minutes = dmsArray[1].numerator / dmsArray[1].denominator;
@@ -1388,46 +1572,64 @@
             minutes = parseFloat(dmsArray[1]) || 0;
             seconds = parseFloat(dmsArray[2]) || 0;
         }
+        
         let decimal = degrees + (minutes / 60) + (seconds / 3600);
-        if (ref === 'S' || ref === 'W') decimal = -decimal;
+        
+        if (ref === 'S' || ref === 'W') {
+            decimal = -decimal;
+        }
+        
         return decimal;
     }
 
     function extractManually(file) {
         return new Promise((resolve) => {
             const reader = new FileReader();
+            
             reader.onload = function(e) {
                 try {
                     const buffer = e.target.result;
                     const view = new DataView(buffer);
+                    
                     if (view.getUint16(0, false) !== 0xFFD8) {
                         resolve(null);
                         return;
                     }
+                    
                     let offset = 2;
                     const length = Math.min(view.byteLength, 65536);
+                    
                     while (offset < length) {
                         if (view.getUint8(offset) !== 0xFF) {
                             offset++;
                             continue;
                         }
+                        
                         const marker = view.getUint8(offset + 1);
+                        
                         if (marker === 0xE1) {
                             const exifData = parseEXIFSegment(view, offset + 4);
                             if (exifData) {
-                                resolve({ ...exifData, method: 'Manual' });
+                                resolve({
+                                    ...exifData,
+                                    method: 'Manual'
+                                });
                                 return;
                             }
                         }
+                        
                         if (marker === 0xD9 || marker === 0xDA) break;
+                        
                         const segmentLength = view.getUint16(offset + 2, false);
                         offset += 2 + segmentLength;
                     }
+                    
                     resolve(null);
                 } catch (e) {
                     resolve(null);
                 }
             };
+            
             reader.onerror = () => resolve(null);
             reader.readAsArrayBuffer(file);
         });
@@ -1436,11 +1638,15 @@
     function parseEXIFSegment(view, start) {
         try {
             if (view.getUint32(start, false) !== 0x45786966) return null;
+            
             const tiffOffset = start + 6;
             const littleEndian = view.getUint16(tiffOffset, false) === 0x4949;
+            
             const ifd0Offset = view.getUint32(tiffOffset + 4, littleEndian) + tiffOffset;
+            
             const gpsIFDPointer = findTagValue(view, ifd0Offset, 0x8825, littleEndian, tiffOffset);
             if (!gpsIFDPointer) return null;
+            
             const gpsOffset = gpsIFDPointer + tiffOffset;
             return parseGPSData(view, gpsOffset, littleEndian, tiffOffset);
         } catch (e) {
@@ -1451,10 +1657,14 @@
     function findTagValue(view, ifdOffset, tagId, littleEndian, tiffOffset) {
         try {
             const entries = view.getUint16(ifdOffset, littleEndian);
+            
             for (let i = 0; i < entries; i++) {
                 const entryOffset = ifdOffset + 2 + (i * 12);
                 const tag = view.getUint16(entryOffset, littleEndian);
-                if (tag === tagId) return view.getUint32(entryOffset + 8, littleEndian);
+                
+                if (tag === tagId) {
+                    return view.getUint32(entryOffset + 8, littleEndian);
+                }
             }
         } catch (e) {}
         return null;
@@ -1463,16 +1673,27 @@
     function parseGPSData(view, gpsOffset, littleEndian, tiffOffset) {
         try {
             const entries = view.getUint16(gpsOffset, littleEndian);
+            
             let lat = null, latRef = null, lon = null, lonRef = null, alt = null;
+            
             for (let i = 0; i < entries; i++) {
                 const entryOffset = gpsOffset + 2 + (i * 12);
                 const tag = view.getUint16(entryOffset, littleEndian);
                 const valueOffset = view.getUint32(entryOffset + 8, littleEndian);
+                
                 switch (tag) {
-                    case 0x0001: latRef = String.fromCharCode(view.getUint8(entryOffset + 8)); break;
-                    case 0x0002: lat = readRational3(view, valueOffset + tiffOffset, littleEndian); break;
-                    case 0x0003: lonRef = String.fromCharCode(view.getUint8(entryOffset + 8)); break;
-                    case 0x0004: lon = readRational3(view, valueOffset + tiffOffset, littleEndian); break;
+                    case 0x0001:
+                        latRef = String.fromCharCode(view.getUint8(entryOffset + 8));
+                        break;
+                    case 0x0002:
+                        lat = readRational3(view, valueOffset + tiffOffset, littleEndian);
+                        break;
+                    case 0x0003:
+                        lonRef = String.fromCharCode(view.getUint8(entryOffset + 8));
+                        break;
+                    case 0x0004:
+                        lon = readRational3(view, valueOffset + tiffOffset, littleEndian);
+                        break;
                     case 0x0006:
                         const num = view.getUint32(valueOffset + tiffOffset, littleEndian);
                         const den = view.getUint32(valueOffset + tiffOffset + 4, littleEndian);
@@ -1480,9 +1701,11 @@
                         break;
                 }
             }
+            
             if (lat && lon && latRef && lonRef) {
                 const latitude = dmsToDecimal(lat, latRef);
                 const longitude = dmsToDecimal(lon, lonRef);
+                
                 return {
                     latitude: latitude.toFixed(6),
                     longitude: longitude.toFixed(6),
@@ -1507,37 +1730,6 @@
         let dd = dms[0] + dms[1] / 60 + dms[2] / 3600;
         if (ref === 'S' || ref === 'W') dd = -dd;
         return dd;
-    }
-
-    // =============================================
-    // IMAGE COMPRESSION HELPER (Max 1024px JPEG)
-    // =============================================
-    function compressImageToBase64(dataUrl, maxDim = 1024, quality = 0.75) {
-        return new Promise((resolve) => {
-            const img = new Image();
-            img.onload = () => {
-                const canvas = document.createElement('canvas');
-                let width = img.width;
-                let height = img.height;
-
-                if (width > maxDim || height > maxDim) {
-                    if (width > height) {
-                        height = Math.round((height * maxDim) / width);
-                        width = maxDim;
-                    } else {
-                        width = Math.round((width * maxDim) / height);
-                        height = maxDim;
-                    }
-                }
-
-                canvas.width = width;
-                canvas.height = height;
-                canvas.getContext('2d').drawImage(img, 0, 0, width, height);
-                resolve(canvas.toDataURL('image/jpeg', quality));
-            };
-            img.onerror = () => resolve(dataUrl);
-            img.src = dataUrl;
-        });
     }
 
     // =============================================
@@ -1582,6 +1774,14 @@
         { min: 10, rate: 75, label: '10', id: 'slab-10' },
     ];
 
+    function getSlabRate(grossCount) {
+        if (grossCount >= 40) return 200;
+        if (grossCount >= 30) return 150;
+        if (grossCount >= 20) return 125;
+        if (grossCount >= 10) return 75;
+        return 0;
+    }
+
     function getSlabInfo(grossCount) {
         for (let i = 0; i < SLAB_THRESHOLDS.length; i++) {
             if (grossCount >= SLAB_THRESHOLDS[i].min) {
@@ -1618,7 +1818,7 @@
             row.classList.remove('active-slab', 'inactive-slab', 'next-slab');
         });
         
-        SLAB_THRESHOLDS.forEach((slab) => {
+        SLAB_THRESHOLDS.forEach((slab, index) => {
             const row = document.getElementById(slab.id);
             if (!row) return;
             
@@ -1700,23 +1900,23 @@
         const mnpDays = parseInt(document.getElementById('mnpDays').value) || 0;
         const wifiDays = parseInt(document.getElementById('wifiDays').value) || 0;
 
-        // Calculate DSR OTF with C75 bonus (Rs.25 extra per DSR for C75)
-        const c75DsrBonus = (selectedTier === 'C75') ? 25 : 0;
-        const dsrRate = 135 + c75DsrBonus;
+        // Calculate DSR OTF with Platinum bonus (Rs.25 extra per DSR for Platinum tier)
+        const platinumDsrBonus = (selectedTier === 'platinum') ? 25 : 0;
+        const dsrRate = 135 + platinumDsrBonus;
         const dsrAmount = dsrCount * dsrRate;
         document.getElementById('dsrAmount').value = dsrAmount.toLocaleString('en-IN');
         
-        // Update DSR label dynamically
+        // Update DSR label to show the rate dynamically
         const dsrLabel = document.getElementById('dsrLabel');
         if (dsrLabel) {
-            if (selectedTier === 'C75') {
+            if (selectedTier === 'platinum') {
                 dsrLabel.innerHTML = 'DSR OTF - Rs.135 <span style="color: #B48282; font-weight: bold;">+ Rs.25</span>';
             } else {
                 dsrLabel.textContent = 'DSR OTF - Rs.135';
             }
         }
         
-        // MNP OTF
+        // MNP OTF (no change)
         const mnpAmount = mnpCount * 235;
         document.getElementById('mnpAmount').value = mnpAmount.toLocaleString('en-IN');
 
@@ -1733,9 +1933,9 @@
         updateGrossRowStyling(slabInfo, mnpCount);
 
         // Margin Calculations
-        const tertiaryAmount = lapuTertiary * 0.039;
-        const mnpDaysAmount = (lapuTertiary / 30 * 0.014) * mnpDays;
-        const wifiDaysAmount = (lapuTertiary / 30 * 0.015) * wifiDays;
+        const tertiaryAmount = lapuTertiary * 0.03;                  // 3%
+        const mnpDaysAmount = (lapuTertiary / 30 * 0.014) * mnpDays; // 1.40%
+        const wifiDaysAmount = (lapuTertiary / 30 * 0.015) * wifiDays; // 1.50%
         document.getElementById('tertiaryAmount').value = tertiaryAmount.toLocaleString('en-IN', { maximumFractionDigits: 2 });
         document.getElementById('mnpDaysAmount').value = mnpDaysAmount.toLocaleString('en-IN', { maximumFractionDigits: 2 });
         document.getElementById('wifiDaysAmount').value = wifiDaysAmount.toLocaleString('en-IN', { maximumFractionDigits: 2 });
@@ -1743,7 +1943,7 @@
         // Additional Items
         const wifiAmount = wifiCount * 150;
         const apbAmount = apbCount * 45;
-        const simexAmount = simexCount * 50;
+        const simexAmount = simexCount * 50; // SIM SWAP * 50
         document.getElementById('wifiAmount').value = wifiAmount.toLocaleString('en-IN');
         document.getElementById('apbAmount').value = apbAmount.toLocaleString('en-IN');
         document.getElementById('simexAmount').value = simexAmount.toLocaleString('en-IN');
@@ -1771,6 +1971,7 @@
         const loadingText = document.getElementById('loadingText');
         const loadingSubtext = document.getElementById('loadingSubtext');
         
+        // ========== iOS FIX: Open camera FIRST (synchronously) ==========
         const input = document.createElement('input');
         input.type = 'file';
         input.accept = 'image/*';
@@ -1784,6 +1985,7 @@
         input.style.cssText = 'position:fixed;top:0;left:0;opacity:0;pointer-events:none;';
         document.body.appendChild(input);
         
+        // Handle file selection
         input.onchange = async function() {
             if (!this.files || !this.files[0]) {
                 if (input.parentNode) document.body.removeChild(input);
@@ -1793,6 +1995,7 @@
             const file = this.files[0];
             originalFile = file;
             
+            // ========== NOW get location (after camera) ==========
             loading.style.display = 'flex';
             loadingText.textContent = '📍 Getting your location...';
             loadingSubtext.textContent = 'Please wait...';
@@ -1802,11 +2005,14 @@
                 locationData = await getPreciseLocationPromise();
             } catch (locError) {
                 console.error('Location error:', locError);
+                // Continue without location
             }
             
+            // ========== Process photo ==========
             loadingText.textContent = '📸 Processing photo...';
             loadingSubtext.textContent = 'Almost done...';
             
+            // Check if photo is from gallery
             const fileTime = file.lastModified;
             const currentTime = Date.now();
             const timeDiff = currentTime - fileTime;
@@ -1825,11 +2031,11 @@
                 loading.style.display = 'flex';
             }
             
+            // Read the file
             const reader = new FileReader();
             
             reader.onload = async function(e) {
-                // Compress photo for reliable upload to Google Apps Script
-                capturedPhoto = await compressImageToBase64(e.target.result, 1024, 0.75);
+                capturedPhoto = e.target.result;
                 photoTimestamp = new Date().toLocaleString('en-IN');
                 
                 const photoPreview = document.getElementById('photoPreview');
@@ -1837,11 +2043,13 @@
                 photoPreview.style.display = 'block';
                 document.getElementById('photoSection').style.display = 'block';
                 
+                // Try to extract EXIF GPS (skip on iOS)
                 let exifGPS = null;
                 if (!device.isIOS) {
                     exifGPS = await extractGPSFromImage(file);
                 }
                 
+                // Priority: Device GPS > EXIF GPS
                 if (locationData) {
                     displayGPSInfo(locationData, 'device');
                 } else if (exifGPS) {
@@ -1857,8 +2065,10 @@
                     : '📸 Photo captured (no GPS)';
                 showToast(successMsg, 'success', 3000);
                 
+                // Enable Submit button after photo capture
                 document.getElementById('submitBtn').disabled = false;
                 
+                // Cleanup
                 if (input.parentNode) document.body.removeChild(input);
             };
             
@@ -1871,9 +2081,13 @@
             reader.readAsDataURL(file);
         };
         
+        // ========== MUST be synchronous - no await before this! ==========
         input.click();
     }
 
+    // =============================================
+    // CAMERA CAPTURE BUTTON EVENT
+    // =============================================
     document.getElementById('captureBtn').addEventListener('click', function(e) {
         e.preventDefault();
         e.stopPropagation();
@@ -1881,30 +2095,32 @@
     });
 
     // =============================================
-    // CATEGORY SELECTION (C75 / Non-C75)
+    // TIER SELECTION
     // =============================================
     document.querySelectorAll('input[name="tier"]').forEach(radio => {
         radio.addEventListener('change', function() {
             selectedTier = this.value;
-            document.body.classList.remove('tier-c75', 'tier-non-c75');
+            document.body.classList.remove('tier-platinum', 'tier-gold', 'tier-executive');
             document.querySelectorAll('.tier-btn').forEach(btn => btn.classList.remove('active'));
-            
-            const tierClass = this.value === 'C75' ? 'tier-c75' : 'tier-non-c75';
-            document.body.classList.add(tierClass);
+            document.body.classList.add(`tier-${this.value}`);
             this.closest('.tier-btn').classList.add('active');
             
+            // Recalculate totals when tier changes (for platinum DSR bonus)
             calculateAll();
         });
     });
 
     // =============================================
-    // INPUT LISTENERS - Main & Device Share Calculations
+    // INPUT LISTENERS - Main Calculation
     // =============================================
     ['dsrCount', 'mnpCount', 'wifiCount', 'apbCount', 'simexCount', 'lapuTertiary', 'mnpDays', 'wifiDays'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.addEventListener('input', calculateAll);
     });
 
+    // =============================================
+    // INPUT LISTENERS - Device Share Calculation
+    // =============================================
     ['airtelGross', 'jioMnp', 'jioDsr'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.addEventListener('input', calculateDeviceShare);
@@ -1985,6 +2201,12 @@
             return;
         }
         
+        if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL === 'YOUR_GOOGLE_SCRIPT_URL_HERE') {
+            const data = collectFormData();
+            alert(`✅ ENROLLMENT DATA READY!\n\n...`);
+            return;
+        }
+        
         const submitBtn = document.getElementById('submitBtn');
         const loading = document.getElementById('loadingOverlay');
         const loadingText = document.getElementById('loadingText');
@@ -1994,32 +2216,27 @@
         submitBtn.textContent = '⏳ Submitting...';
         loading.style.display = 'flex';
         loadingText.textContent = '📤 Submitting Data to Server...';
-        loadingSubtext.textContent = 'Saving to Google Sheet & Drive';
         
         try {
             const formData = collectFormData();
-            const response = await fetch(GOOGLE_SCRIPT_URL, {
+            await fetch(GOOGLE_SCRIPT_URL, {
                 method: 'POST',
-                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'text/plain' },
                 body: JSON.stringify(formData)
             });
             
-            const result = await response.json();
+            loading.style.display = 'none';
+            submitBtn.disabled = false;
+            submitBtn.textContent = '✅ Submitted!';
+            showToast(`✅ Enrollment submitted successfully!`, 'success', 6000);
             
-            if (result.result === 'success') {
-                loading.style.display = 'none';
-                submitBtn.disabled = false;
-                submitBtn.textContent = '✅ Submitted!';
-                showToast(`✅ Saved! Row #${result.row} (${result.outlet} - ${result.tier})`, 'success', 6000);
-                setTimeout(() => { submitBtn.textContent = 'Submit Data'; }, 3000);
-            } else {
-                throw new Error(result.message || 'Server returned an error');
-            }
+            setTimeout(() => { submitBtn.textContent = 'Submit Data'; }, 3000);
         } catch (error) {
             loading.style.display = 'none';
             submitBtn.disabled = false;
             submitBtn.textContent = 'Submit Data';
-            showToast(`❌ Error submitting: ${error.message}`, 'error', 6000);
+            showToast('❌ Error submitting. Please try again.', 'error');
         }
     });
 
@@ -2033,17 +2250,22 @@
     document.getElementById('mnpTarget').addEventListener('input', autoCalcTotalTarget);
 
     // =============================================
-    // CLEAN PDF EXPORT & SHARE LOGIC
+    // CLEAN PDF EXPORT & SHARE LOGIC (Merged)
     // =============================================
     document.getElementById('pdfBtn').addEventListener('click', async function () {
+        
+        // --- 1. VALIDATION FIRST ---
+        // Tier validation
         if (!selectedTier) {
-            alert('Please select C75 or Non-C75 before generating PDF.');
+            alert('Please select a Tier before generating PDF.');
             return;
         }
 
+        // Run existing field validations visually
         const allInputs = document.querySelectorAll('input[type="text"], input[type="number"]');
         allInputs.forEach(input => input.dispatchEvent(new Event('blur')));
 
+        // 🚫 STOP if any field is marked invalid
         const invalidField = document.querySelector('input.invalid');
         if (invalidField) {
             alert('Please correct the highlighted fields before generating PDF.');
@@ -2051,9 +2273,11 @@
             return;
         }
 
+        // 🔢 Strict 10-digit validation for specific fields
         const lapuNo = document.getElementById('lapuNo');
         const fseContact = document.getElementById('fseContact');
         const tsmContact = document.getElementById('tsmContact');
+
         const phoneRegex = /^\d{10}$/;
 
         if (!phoneRegex.test(lapuNo.value.trim())) {
@@ -2076,16 +2300,17 @@
             tsmContact.focus();
             return;
         }
-
+        // Validate ALL number fields
         const numberFields = document.querySelectorAll('input[type="number"]:not([readonly])');
         for (const field of numberFields) {
             if (field.value === '' || isNaN(field.value)) {
                 alert('Please fill all numeric fields before generating PDF.');
                 field.focus();
-                return;
+                return; // Stops here if invalid
             }
         }
-
+        
+        // --- 2. GENERATE PDF ---
         const { jsPDF } = window.jspdf;
         const pdf = new jsPDF('p', 'mm', 'a4');
         
@@ -2094,16 +2319,22 @@
         const margin = 12;
         const contentWidth = pageWidth - (margin * 2);
         
+        // --- PDF STYLING & GENERATION FUNCTIONS ---
         const tierPalettes = {
-            C75: {
+            platinum: {
                 primary: [180, 130, 130], secondary: [155, 110, 110], accent: [220, 87, 87],
                 headerBg: [90, 60, 60], text: [255, 255, 255], darkText: [90, 32, 32],
                 borderColor: [180, 130, 130], badge: [180, 130, 130]
             },
-            'Non-C75': {
+            gold: {
                 primary: [200, 150, 100], secondary: [180, 130, 80], accent: [212, 165, 116],
                 headerBg: [120, 85, 50], text: [255, 248, 220], darkText: [100, 70, 40],
                 borderColor: [200, 150, 100], badge: [200, 150, 100]
+            },
+            executive: {
+                primary: [225, 90, 90], secondary: [210, 75, 75], accent: [235, 100, 100],
+                headerBg: [120, 50, 50], text: [255, 245, 245], darkText: [100, 40, 40],
+                borderColor: [225, 90, 90], badge: [225, 90, 90]
             },
             default: {
                 primary: [220, 87, 87], secondary: [200, 70, 70], accent: [235, 100, 100],
@@ -2113,19 +2344,24 @@
         };
 
         function getPalette() {
-            return tierPalettes[selectedTier] || tierPalettes.default;
+            if (selectedTier === 'platinum') return tierPalettes.platinum;
+            if (selectedTier === 'gold') return tierPalettes.gold;
+            if (selectedTier === 'executive') return tierPalettes.executive;
+            return tierPalettes.default;
         }
 
         function getSignatureOwner() {
-            if (selectedTier === 'C75') return 'ZBM';
-            if (selectedTier === 'Non-C75') return 'ZSM';
+            if (selectedTier === 'platinum') return 'ZBM';
+            if (selectedTier === 'gold') return 'ZSM';
+            if (selectedTier === 'executive') return 'TSM';
             return 'FSE';
         }
 
         const palette = getPalette();
         let yPos = margin;
 
-        function addLuxuryHeader(title, subtitle) {
+        // -- Helpers --
+        function addLuxuryHeader(title, subtitle, y) {
             pdf.setFillColor(...palette.headerBg);
             pdf.rect(0, 0, pageWidth, 22, 'F');
             pdf.setFillColor(...palette.accent);
@@ -2205,6 +2441,32 @@
             return y + rowHeight;
         }
         
+        function addFourColumnRow(col1, col2, col3, col4, y, isHeader = false) {
+            const rowHeight = 7;
+            const colWidth = contentWidth / 4;
+            if (isHeader) {
+                pdf.setFillColor(...palette.secondary);
+                pdf.setTextColor(...palette.text);
+            } else {
+                pdf.setFillColor(255, 255, 255);
+                pdf.setTextColor(...palette.darkText);
+            }
+            pdf.rect(margin, y, contentWidth, rowHeight, 'F');
+            pdf.setDrawColor(...palette.borderColor);
+            pdf.setLineWidth(0.2);
+            pdf.rect(margin, y, contentWidth, rowHeight, 'S');
+            for (let i = 1; i < 4; i++) {
+                pdf.line(margin + colWidth * i, y, margin + colWidth * i, y + rowHeight);
+            }
+            pdf.setFontSize(7);
+            pdf.setFont('helvetica', isHeader ? 'bold' : 'normal');
+            pdf.text(String(col1), margin + colWidth * 0.5, y + 4.8, { align: 'center' });
+            pdf.text(String(col2), margin + colWidth * 1.5, y + 4.8, { align: 'center' });
+            pdf.text(String(col3), margin + colWidth * 2.5, y + 4.8, { align: 'center' });
+            pdf.text(String(col4), margin + colWidth * 3.5, y + 4.8, { align: 'center' });
+            return y + rowHeight;
+        }
+        
         function addTotalBox(text, y) {
             const boxHeight = 12;
             pdf.setFillColor(...palette.primary);
@@ -2235,6 +2497,57 @@
             return y + rowHeight + 2;
         }
         
+        function addSlabTable(y) {
+            const slabData = [
+                { target: '10', incentive: 'Rs.75/MNP', min: 10 },
+                { target: '20', incentive: 'Rs.125/MNP', min: 20 },
+                { target: '30', incentive: 'Rs.150/MNP', min: 30 },
+                { target: '40+', incentive: 'Rs.200/MNP', min: 40 }
+            ];
+            const currentGross = parseInt(document.getElementById('grossCount').value) || 0;
+            const slabColWidth = contentWidth / 2;
+            const rowHeight = 6;
+            
+            pdf.setFillColor(...palette.secondary);
+            pdf.rect(margin, y, contentWidth, rowHeight, 'F');
+            pdf.setDrawColor(...palette.borderColor);
+            pdf.setLineWidth(0.2);
+            pdf.rect(margin, y, contentWidth, rowHeight, 'S');
+            pdf.line(margin + slabColWidth, y, margin + slabColWidth, y + rowHeight);
+            pdf.setTextColor(...palette.text);
+            pdf.setFontSize(7);
+            pdf.setFont('helvetica', 'bold');
+            pdf.text('GROSS TARGET', margin + slabColWidth * 0.5, y + 4.2, { align: 'center' });
+            pdf.text('INCENTIVE (PER MNP)', margin + slabColWidth * 1.5, y + 4.2, { align: 'center' });
+            y += rowHeight;
+            
+            slabData.forEach((slab, index) => {
+                let isActive = false;
+                if (slab.target === '50+' && currentGross >= 50) {
+                    isActive = true;
+                } else if (slab.target !== '50+') {
+                    const slabMin = slab.min;
+                    const nextSlabMin = slabData[index + 1] ? slabData[index + 1].min : 999;
+                    if (currentGross >= slabMin && currentGross < nextSlabMin) {
+                        isActive = true;
+                    }
+                }
+                pdf.setFillColor(255, 255, 255);
+                pdf.setTextColor(...palette.darkText);
+                pdf.rect(margin, y, contentWidth, rowHeight, 'F');
+                pdf.setDrawColor(...palette.borderColor);
+                pdf.rect(margin, y, contentWidth, rowHeight, 'S');
+                pdf.line(margin + slabColWidth, y, margin + slabColWidth, y + rowHeight);
+                pdf.setFontSize(7);
+                pdf.setFont('helvetica', isActive ? 'bold' : 'normal');
+                const activeIndicator = isActive ? ' (Current)' : '';
+                pdf.text(slab.target, margin + slabColWidth * 0.5, y + 4.2, { align: 'center' });
+                pdf.text(slab.incentive + activeIndicator, margin + slabColWidth * 1.5, y + 4.2, { align: 'center' });
+                y += rowHeight;
+            });
+            return y + 2;
+        }
+        
         function addPageFooter(pageNum, totalPages) {
             pdf.setDrawColor(...palette.borderColor);
             pdf.setLineWidth(0.3);
@@ -2249,7 +2562,7 @@
         }
         
         // --- PAGE 1 CONTENT ---
-        yPos = addLuxuryHeader('RETAILER ENROLLMENT SHEET', '2026', yPos);
+        yPos = addLuxuryHeader('RETAILER ENROLLMENT SHEET', 'February 2025', yPos);
         yPos = addSectionTitle('RETAILER INFORMATION', yPos);
         yPos = addTableRow('Outlet Name', document.getElementById('outletName').value || '-', yPos);
         yPos = addTableRow('Lapu No', document.getElementById('lapuNo').value || '-', yPos);
@@ -2259,22 +2572,21 @@
         
         yPos = addSectionTitle('MARGIN CALCULATIONS', yPos);
         yPos = addThreeColumnRow('Item', 'Value', 'Amount (Rs.)', yPos, true);
-        yPos = addThreeColumnRow('Lapu Tertiary (3.9%)', document.getElementById('lapuTertiary').value || '0', document.getElementById('tertiaryAmount').value || '0', yPos);
-        yPos = addThreeColumnRow('MNP Days (1.4%)', document.getElementById('mnpDays').value || '0', document.getElementById('mnpDaysAmount').value || '0', yPos);
-        yPos = addThreeColumnRow('WiFi Days (1.5%)', document.getElementById('wifiDays').value || '0', document.getElementById('wifiDaysAmount').value || '0', yPos);
+        yPos = addThreeColumnRow('Lapu Tertiary (3%)', document.getElementById('lapuTertiary').value || '0', document.getElementById('tertiaryAmount').value || '0', yPos);
+        yPos = addThreeColumnRow('MNP Days (1.40%)', document.getElementById('mnpDays').value || '0', document.getElementById('mnpDaysAmount').value || '0', yPos);
+        yPos = addThreeColumnRow('WiFi Days (1.50%)', document.getElementById('wifiDays').value || '0', document.getElementById('wifiDaysAmount').value || '0', yPos);
         yPos += 3;
         
         yPos = addSectionTitle('ADDITIONAL ITEMS', yPos);
         yPos = addThreeColumnRow('Item', 'Count', 'Amount (Rs.)', yPos, true);
         yPos = addThreeColumnRow('WIFI (Rs.150)', document.getElementById('wifiCount').value || '0', document.getElementById('wifiAmount').value || '0', yPos);
         yPos = addThreeColumnRow('APB SBA (Rs.45)', document.getElementById('apbCount').value || '0', document.getElementById('apbAmount').value || '0', yPos);
-        yPos = addThreeColumnRow('SIMEX (Rs.50)', document.getElementById('simexCount').value || '0', document.getElementById('simexAmount').value || '0', yPos);
+        yPos = addThreeColumnRow('SIM SWAP (Rs.50)', document.getElementById('simexCount').value || '0', document.getElementById('simexAmount').value || '0', yPos);
         yPos += 3;
 
         yPos = addSectionTitle('OTF CALCULATIONS', yPos);
         yPos = addThreeColumnRow('Item', 'Count', 'Amount (Rs.)', yPos, true);
-        const dsrPdfLabel = selectedTier === 'C75' ? 'DSR OTF (Rs.135 + Rs.25)' : 'DSR OTF (Rs.135)';
-        yPos = addThreeColumnRow(dsrPdfLabel, document.getElementById('dsrCount').value || '0', document.getElementById('dsrAmount').value || '0', yPos);
+        yPos = addThreeColumnRow('DSR OTF (Rs.135)', document.getElementById('dsrCount').value || '0', document.getElementById('dsrAmount').value || '0', yPos);
         yPos = addThreeColumnRow('MNP OTF (Rs.235)', document.getElementById('mnpCount').value || '0', document.getElementById('mnpAmount').value || '0', yPos);
         yPos = addGrossCommitmentRow('GROSS COMMITMENT(DTR-Slab Incentive)', document.getElementById('grossCount').value || '0', document.getElementById('grossAmount').value || '0', yPos);
         
@@ -2283,6 +2595,7 @@
         
         // --- PAGE 2 CONTENT ---
         pdf.addPage();
+        yPos = margin;
         pdf.setFillColor(...palette.headerBg);
         pdf.rect(0, 0, pageWidth, 14, 'F');
         pdf.setFillColor(...palette.accent);
@@ -2300,7 +2613,7 @@
         pdf.setTextColor(...palette.darkText);
         pdf.setFontSize(7);
         pdf.setFont('helvetica', 'normal');
-        const declaration = 'I hereby confirm that all information provided above is accurate and complete. I agree to comply with the terms and conditions of the retailer enrollment program for the 2026 period.';
+        const declaration = 'I hereby confirm that all information provided above is accurate and complete. I agree to comply with the terms and conditions of the retailer enrollment program for the February 2025 period.';
         const splitDeclaration = pdf.splitTextToSize(declaration, contentWidth - 8);
         pdf.text(splitDeclaration, margin + 4, yPos + 5);
         yPos += 17;
@@ -2325,31 +2638,33 @@
             pdf.setTextColor(...palette.darkText);
             pdf.setFontSize(6);
             pdf.setFont('helvetica', 'bold');
-            pdf.text(selectedTier.toUpperCase() + ' CATEGORY ENROLLMENT', pageWidth - margin, yPos + 1, { align: 'right' });
+            pdf.text(selectedTier.toUpperCase() + ' TIER ENROLLMENT', pageWidth - margin, yPos + 1, { align: 'right' });
         }
-        addPageFooter(2, 2);
         
-        // --- OUTPUT & SHARE ---
+        // --- 3. OUTPUT & SHARE ---
         const outlet = document.getElementById('outletName').value || 'Retailer';
-        const tierSuffix = selectedTier ? '_' + selectedTier.toUpperCase().replace(/[^A-Z0-9]/g, '_') : '';
+        const tierSuffix = selectedTier ? '_' + selectedTier.toUpperCase() : '';
         const dateStr = new Date().toISOString().slice(0, 10);
         const filename = `Enrollment_${outlet.replace(/[^a-zA-Z0-9]/g, '_')}${tierSuffix}_${dateStr}.pdf`;
 
         const pdfBlob = pdf.output('blob');
         
+        // Helper to trigger download
         const triggerDownload = (blob, name) => {
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
             a.download = name;
-            document.body.appendChild(a);
+            document.body.appendChild(a); // Required for some browsers
             a.click();
             document.body.removeChild(a);
             setTimeout(() => URL.revokeObjectURL(url), 100);
         };
 
+        // Enable Capture Photo button since PDF is generated
         document.getElementById('captureBtn').disabled = false;
 
+        // Try Web Share API with Fallback
         const file = new File([pdfBlob], filename, { type: 'application/pdf' });
         
         if (navigator.canShare && navigator.canShare({ files: [file] })) {
@@ -2360,9 +2675,11 @@
                     text: 'Please find the enrollment PDF attached.'
                 });
             } catch (err) {
+                // Share cancelled or failed, fallback to download
                 triggerDownload(pdfBlob, filename);
             }
         } else {
+            // Share not supported, fallback to download
             triggerDownload(pdfBlob, filename);
         }
     });
@@ -2374,6 +2691,7 @@
         initializeValidations();
         calculateAll();
         calculateDeviceShare();
+        const device = getDeviceInfo();
         displayGPSInfo(null, null);
     });
 
