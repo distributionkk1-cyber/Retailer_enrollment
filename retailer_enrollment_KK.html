@@ -845,47 +845,46 @@
         </div>
         
         <!-- HIDDEN SECTIONS START (Competitor Data & Airtel Gross) -->
-<div class="form-section" id="exclude-competitor">
-    <div class="table-scroll">
-        <table class="form-table">
-            <tr class="section-title"><td colspan="4">Competitor Data</td></tr>
-            <tr>
-                <th>JIO MNP</th>
-                <th>JIO Non-MNP</th>
-                <th>VI MNP</th>
-                <th>VI Non-MNP</th>
+        <div class="form-section" id="exclude-competitor">
+            <div class="table-scroll">
+                <table class="form-table">
+                    <tr class="section-title"><td colspan="4">Competitor Data</td></tr>
+                    <tr>
+                        <th>JIO MNP</th>
+                        <th>JIO Non-MNP</th>
+                        <th>VI MNP</th>
+                        <th>VI Non-MNP</th>
+                    </tr>
+                    <tr>
+                        <td><input type="number" id="viMnp" placeholder="0" min="0"></td>
+                        <td><input type="number" id="viDsr" placeholder="0" min="0"></td>
+                        <td><input type="number" id="jioMnp" placeholder="0" min="0"></td>
+                        <td><input type="number" id="jioDsr" placeholder="0" min="0"></td>
+                    </tr>
+                </table>
+            </div>
+        </div>
 
-            </tr>
-            <tr>
-                <td><input type="number" id="viMnp" placeholder="0" min="0"></td>
-                <td><input type="number" id="viDsr" placeholder="0" min="0"></td>
-                <td><input type="number" id="jioMnp" placeholder="0" min="0"></td>
-                <td><input type="number" id="jioDsr" placeholder="0" min="0"></td>
-            </tr>
-        </table>
-    </div>
-</div>
-
-<div class="form-section" id="exclude-airtel">
-    <div class="table-scroll">
-        <table class="form-table">
-            <tr>
-                <th>Airtel 4G Gross</th>
-                <th>Device Share</th>
-            </tr>
-            <tr>
-                <td><input type="number" id="airtelGross" placeholder="0" min="0"></td>
-                <td>
-                    <input type="text" id="deviceShare" readonly placeholder="Auto calculated" style="color: #28a745; font-weight: 600;"%>
-                    <span class="auto-label">Auto Calculated</span>
-                </td>
-            </tr>
-        </table>
-    </div>
-</div>
+        <div class="form-section" id="exclude-airtel">
+            <div class="table-scroll">
+                <table class="form-table">
+                    <tr>
+                        <th>Airtel 4G Gross</th>
+                        <th>Device Share</th>
+                    </tr>
+                    <tr>
+                        <td><input type="number" id="airtelGross" placeholder="0" min="0"></td>
+                        <td>
+                            <input type="text" id="deviceShare" readonly placeholder="Auto calculated" style="color: #28a745; font-weight: 600;">
+                            <span class="auto-label">Auto Calculated</span>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </div>
         <!-- HIDDEN SECTIONS END -->
 
-            <!-- Margin Calculations -->
+        <!-- Margin Calculations -->
         <div class="form-section">
             <table class="form-table">
                 <tr class="section-title"><td colspan="3">Margin Calculations</td></tr>
@@ -905,10 +904,9 @@
         <!-- Margin Scheme -->
         <div class="form-section">
             <table class="form-table">
-            <tr class="section-title"><td colspan="3">RECHARGE COMMISSION</td></tr>
-
+                <tr class="section-title"><td colspan="3">RECHARGE COMMISSION</td></tr>
                 <tr><th>Scheme</th><th>Margin</th><th>Gate</th></tr>
-                <tr><td class="left">Base Margins</td><td>3%</td><td>-</td></tr>
+                <tr><td class="left">Base Margins for Mobility & DTH</td><td>3%</td><td>-</td></tr>
                 <tr><td class="left">MNP Participation</td><td>1.40%</td><td>1 MNP/Day</td></tr>
                 <tr><td class="left">WIFI Participation</td><td>1.50%</td><td>1 WIFI/Day</td></tr>
                 <tr class="highlight"><td class="left">Total Margin</td><td>6.80%</td><td>-</td></tr>
@@ -929,7 +927,6 @@
         <div class="calc-section">
             <table class="form-table">
                 <tr class="section-title"><td colspan="3">COMMITMENT & COMMISSION</td></tr>
-
                 <tr><th>Items</th><th>Count</th><th>Amount</th></tr>
                 <tr><td class="left"><span id="dsrLabel">DSR OTF - Rs.135</span></td><td><input type="number" id="dsrCount" placeholder="0" min="0"></td><td><input type="text" id="dsrAmount" readonly class="total-display"></td></tr>
                 <tr><td class="left">MNP OTF - Rs.235</td><td><input type="number" id="mnpCount" placeholder="0" min="0"></td><td><input type="text" id="mnpAmount" readonly class="total-display"></td></tr>
@@ -956,7 +953,6 @@
 
         <div class="total-amount" id="totalAmount">Total Amount Rs. 0</div>
 
-        
         <!-- HIDDEN SECTIONS START (Targets & Slab Table) -->
         <!-- These are kept in code but hidden with CSS so JS variables don't crash -->
         <div class="form-section" id="exclude-targets" style="display:none;">
@@ -984,7 +980,6 @@
         </div>
         <!-- HIDDEN SECTIONS END -->
 
-
         <!-- Photo & Geo Section -->
         <div class="photo-section" id="photoSection">
             <img id="photoPreview" class="photo-preview" alt="Captured Photo">
@@ -1001,7 +996,6 @@
             <button id="pdfBtn" class="btn photo-btn">Download & Share PDF</button>
             <button id="captureBtn" disabled class="btn photo-btn">Capture Photo</button>
             <button id="submitBtn" disabled class="btn photo-btn">Submit Data</button>
-            
         </div>
     </div>
 
@@ -1741,40 +1735,39 @@
     // =============================================
     // DEVICE SHARE CALCULATION
     // =============================================
-function calculateDeviceShare() {
-    const airtelGross = parseFloat(document.getElementById('airtelGross').value) || 0;
-    const jioMnp = parseFloat(document.getElementById('jioMnp').value) || 0;
-    const jioDsr = parseFloat(document.getElementById('jioDsr').value) || 0;
+    function calculateDeviceShare() {
+        const airtelGross = parseFloat(document.getElementById('airtelGross').value) || 0;
+        const jioMnp = parseFloat(document.getElementById('jioMnp').value) || 0;
+        const jioDsr = parseFloat(document.getElementById('jioDsr').value) || 0;
 
-    const jioTotal = jioMnp + jioDsr;
-    const deviceShareInput = document.getElementById('deviceShare');
+        const jioTotal = jioMnp + jioDsr;
+        const deviceShareInput = document.getElementById('deviceShare');
 
-    if (jioTotal === 0) {
-        if (airtelGross > 0) {
-            deviceShareInput.value = '∞ (No JIO)';
-            deviceShareInput.style.setProperty('color', '#28a745', 'important');
-        } else {
-            deviceShareInput.value = '';
-            deviceShareInput.style.setProperty('color', '#888', 'important');
+        if (jioTotal === 0) {
+            if (airtelGross > 0) {
+                deviceShareInput.value = '∞ (No JIO)';
+                deviceShareInput.style.setProperty('color', '#28a745', 'important');
+            } else {
+                deviceShareInput.value = '';
+                deviceShareInput.style.setProperty('color', '#888', 'important');
+            }
+            return;
         }
-        return;
-    }
 
-    const deviceSharePercent = (airtelGross / jioTotal) * 100;
-    deviceShareInput.value = deviceSharePercent.toFixed(2) + '%';
+        const deviceSharePercent = (airtelGross / jioTotal) * 100;
+        deviceShareInput.value = deviceSharePercent.toFixed(2) + '%';
 
-    if (deviceSharePercent < 100.00) {
-        deviceShareInput.style.setProperty('color', '#dc3545', 'important');
-    } else {
-        deviceShareInput.style.setProperty('color', '#28a745', 'important');
+        if (deviceSharePercent < 100.00) {
+            deviceShareInput.style.setProperty('color', '#dc3545', 'important');
+        } else {
+            deviceShareInput.style.setProperty('color', '#28a745', 'important');
+        }
     }
-}
 
     // =============================================
     // ENHANCED SLAB RATE FUNCTIONS
     // =============================================
-    
-const SLAB_THRESHOLDS = [
+    const SLAB_THRESHOLDS = [
         { min: 40, rate: 200, label: '40+', id: 'slab-40' },
         { min: 30, rate: 150, label: '30', id: 'slab-30' },
         { min: 20, rate: 125, label: '20', id: 'slab-20' },
@@ -1838,135 +1831,136 @@ const SLAB_THRESHOLDS = [
             }
         });
     }
-function updateGrossRowStyling(slabInfo, mnpCount) {
-    const grossRow = document.getElementById('grossRow');
-    const slabBadge = document.getElementById('slabBadge');
-    const slabLabel = document.getElementById('slabLabel');
-    const slabProgress = document.getElementById('slabProgress');
-    const progressText = document.getElementById('progressText');
-    const progressBar = document.getElementById('progressBar');
-    
-    if (slabInfo.rate > 0) {
-        grossRow.classList.add('has-slab');
-        grossRow.classList.remove('no-slab');
-        slabBadge.classList.add('active');
-        slabBadge.classList.remove('inactive');
-        slabBadge.textContent = `₹${slabInfo.rate}/MNP`;
-    } else {
-        grossRow.classList.remove('has-slab');
-        grossRow.classList.add('no-slab');
-        slabBadge.classList.remove('active');
-        slabBadge.classList.add('inactive');
-        slabBadge.textContent = 'No Slab';
-    }
-    
-    if (slabInfo.rate > 0) {
-        slabLabel.innerHTML = `
-            <strong>Slab ${slabInfo.label}</strong> → ₹${slabInfo.rate} × ${mnpCount} MNP = 
-            <strong style="color: #28a745;">₹${(slabInfo.rate * mnpCount).toLocaleString('en-IN')}</strong>
-        `;
-    } else {
-        slabLabel.textContent = 'Need minimum 10 Gross to unlock slab incentive';
-    }
-    
-    if (!slabInfo.isMaxSlab && slabInfo.nextSlab) {
-        slabProgress.style.display = 'block';
-        progressText.innerHTML = `<span style="color: #fd7e14;">🎯 ${slabInfo.neededForNext} more for ₹${slabInfo.nextSlab.rate}/MNP slab</span>`;
+
+    function updateGrossRowStyling(slabInfo, mnpCount) {
+        const grossRow = document.getElementById('grossRow');
+        const slabBadge = document.getElementById('slabBadge');
+        const slabLabel = document.getElementById('slabLabel');
+        const slabProgress = document.getElementById('slabProgress');
+        const progressText = document.getElementById('progressText');
+        const progressBar = document.getElementById('progressBar');
         
-        let progressPercent = 0;
-        if (slabInfo.rate === 0) {
-            progressPercent = (10 - slabInfo.neededForNext) / 10 * 100;
+        if (slabInfo.rate > 0) {
+            grossRow.classList.add('has-slab');
+            grossRow.classList.remove('no-slab');
+            slabBadge.classList.add('active');
+            slabBadge.classList.remove('inactive');
+            slabBadge.textContent = `₹${slabInfo.rate}/MNP`;
         } else {
-            const currentMin = SLAB_THRESHOLDS.find(s => s.rate === slabInfo.rate).min;
-            const nextMin = slabInfo.nextSlab.min;
-            const range = nextMin - currentMin;
-            const current = nextMin - slabInfo.neededForNext - currentMin;
-            progressPercent = (current / range) * 100;
+            grossRow.classList.remove('has-slab');
+            grossRow.classList.add('no-slab');
+            slabBadge.classList.remove('active');
+            slabBadge.classList.add('inactive');
+            slabBadge.textContent = 'No Slab';
         }
-        progressBar.style.width = `${Math.max(0, Math.min(100, progressPercent))}%`;
-    } else if (slabInfo.isMaxSlab) {
-        slabProgress.style.display = 'block';
-        progressText.innerHTML = `<span style="color: #28a745;">🏆 Maximum slab achieved!</span>`;
-        progressBar.style.width = '100%';
-    } else {
-        slabProgress.style.display = 'none';
+        
+        if (slabInfo.rate > 0) {
+            slabLabel.innerHTML = `
+                <strong>Slab ${slabInfo.label}</strong> → ₹${slabInfo.rate} × ${mnpCount} MNP = 
+                <strong style="color: #28a745;">₹${(slabInfo.rate * mnpCount).toLocaleString('en-IN')}</strong>
+            `;
+        } else {
+            slabLabel.textContent = 'Need minimum 10 Gross to unlock slab incentive';
+        }
+        
+        if (!slabInfo.isMaxSlab && slabInfo.nextSlab) {
+            slabProgress.style.display = 'block';
+            progressText.innerHTML = `<span style="color: #fd7e14;">🎯 ${slabInfo.neededForNext} more for ₹${slabInfo.nextSlab.rate}/MNP slab</span>`;
+            
+            let progressPercent = 0;
+            if (slabInfo.rate === 0) {
+                progressPercent = (10 - slabInfo.neededForNext) / 10 * 100;
+            } else {
+                const currentMin = SLAB_THRESHOLDS.find(s => s.rate === slabInfo.rate).min;
+                const nextMin = slabInfo.nextSlab.min;
+                const range = nextMin - currentMin;
+                const current = nextMin - slabInfo.neededForNext - currentMin;
+                progressPercent = (current / range) * 100;
+            }
+            progressBar.style.width = `${Math.max(0, Math.min(100, progressPercent))}%`;
+        } else if (slabInfo.isMaxSlab) {
+            slabProgress.style.display = 'block';
+            progressText.innerHTML = `<span style="color: #28a745;">🏆 Maximum slab achieved!</span>`;
+            progressBar.style.width = '100%';
+        } else {
+            slabProgress.style.display = 'none';
+        }
     }
-}
 
     // =============================================
     // MAIN CALCULATION FUNCTION
     // =============================================
     function calculateAll() {
-    const dsrCount = parseInt(document.getElementById('dsrCount').value) || 0;
-    const mnpCount = parseInt(document.getElementById('mnpCount').value) || 0;
-    const wifiCount = parseInt(document.getElementById('wifiCount').value) || 0;
-    const apbCount = parseInt(document.getElementById('apbCount').value) || 0;
-    const simexCount = parseInt(document.getElementById('simexCount').value) || 0;
-    const lapuTertiary = parseInt(document.getElementById('lapuTertiary').value) || 0;
-    const mnpDays = parseInt(document.getElementById('mnpDays').value) || 0;
-    const wifiDays = parseInt(document.getElementById('wifiDays').value) || 0;
+        const dsrCount = parseInt(document.getElementById('dsrCount').value) || 0;
+        const mnpCount = parseInt(document.getElementById('mnpCount').value) || 0;
+        const wifiCount = parseInt(document.getElementById('wifiCount').value) || 0;
+        const apbCount = parseInt(document.getElementById('apbCount').value) || 0;
+        const simexCount = parseInt(document.getElementById('simexCount').value) || 0;
+        const lapuTertiary = parseInt(document.getElementById('lapuTertiary').value) || 0;
+        const mnpDays = parseInt(document.getElementById('mnpDays').value) || 0;
+        const wifiDays = parseInt(document.getElementById('wifiDays').value) || 0;
 
-    // Calculate DSR OTF with Platinum bonus (Rs.25 extra per DSR for Platinum tier)
-    const platinumDsrBonus = (selectedTier === 'platinum') ? 25 : 0;
-    const dsrRate = 135 + platinumDsrBonus;
-    const dsrAmount = dsrCount * dsrRate;
-    document.getElementById('dsrAmount').value = dsrAmount.toLocaleString('en-IN');
-    
-    // Update DSR label to show the rate dynamically
-    const dsrLabel = document.getElementById('dsrLabel');
-    if (dsrLabel) {
-        if (selectedTier === 'platinum') {
-            dsrLabel.innerHTML = 'DSR OTF - Rs.135 <span style="color: #B48282; font-weight: bold;">+ Rs.25</span>';
-        } else {
-            dsrLabel.textContent = 'DSR OTF - Rs.135';
+        // Calculate DSR OTF with Platinum bonus (Rs.25 extra per DSR for Platinum tier)
+        const platinumDsrBonus = (selectedTier === 'platinum') ? 25 : 0;
+        const dsrRate = 135 + platinumDsrBonus;
+        const dsrAmount = dsrCount * dsrRate;
+        document.getElementById('dsrAmount').value = dsrAmount.toLocaleString('en-IN');
+        
+        // Update DSR label to show the rate dynamically
+        const dsrLabel = document.getElementById('dsrLabel');
+        if (dsrLabel) {
+            if (selectedTier === 'platinum') {
+                dsrLabel.innerHTML = 'DSR OTF - Rs.135 <span style="color: #B48282; font-weight: bold;">+ Rs.25</span>';
+            } else {
+                dsrLabel.textContent = 'DSR OTF - Rs.135';
+            }
         }
+        
+        // MNP OTF (no change)
+        const mnpAmount = mnpCount * 235;
+        document.getElementById('mnpAmount').value = mnpAmount.toLocaleString('en-IN');
+
+        // Gross Commitment (Slab based on Gross Count)
+        const grossCount = dsrCount + mnpCount;
+        const slabInfo = getSlabInfo(grossCount);
+        const slabRate = slabInfo.rate;
+        const grossCommitmentAmount = mnpCount * slabRate;
+        
+        document.getElementById('grossCount').value = grossCount;
+        document.getElementById('grossAmount').value = grossCommitmentAmount.toLocaleString('en-IN');
+        
+        highlightActiveSlab(slabInfo);
+        updateGrossRowStyling(slabInfo, mnpCount);
+
+        // Margin Calculations
+        const tertiaryAmount = lapuTertiary * 0.03;                  // 3%
+        const mnpDaysAmount = (lapuTertiary / 30 * 0.014) * mnpDays; // 1.40%
+        const wifiDaysAmount = (lapuTertiary / 30 * 0.015) * wifiDays; // 1.50%
+        document.getElementById('tertiaryAmount').value = tertiaryAmount.toLocaleString('en-IN', { maximumFractionDigits: 2 });
+        document.getElementById('mnpDaysAmount').value = mnpDaysAmount.toLocaleString('en-IN', { maximumFractionDigits: 2 });
+        document.getElementById('wifiDaysAmount').value = wifiDaysAmount.toLocaleString('en-IN', { maximumFractionDigits: 2 });
+
+        // Additional Items
+        const wifiAmount = wifiCount * 150;
+        const apbAmount = apbCount * 45;
+        const simexAmount = simexCount * 50; // SIM SWAP * 50
+        document.getElementById('wifiAmount').value = wifiAmount.toLocaleString('en-IN');
+        document.getElementById('apbAmount').value = apbAmount.toLocaleString('en-IN');
+        document.getElementById('simexAmount').value = simexAmount.toLocaleString('en-IN');
+
+        // Total Calculation
+        const total = dsrAmount +
+                     mnpAmount +
+                     grossCommitmentAmount + 
+                     wifiAmount + 
+                     apbAmount + 
+                     simexAmount + 
+                     tertiaryAmount + 
+                     mnpDaysAmount + 
+                     wifiDaysAmount;
+        
+        document.getElementById('totalAmount').textContent = `Total Amount Rs. ${Math.round(total).toLocaleString('en-IN')}`;
     }
-    
-    // MNP OTF (no change)
-    const mnpAmount = mnpCount * 235;
-    document.getElementById('mnpAmount').value = mnpAmount.toLocaleString('en-IN');
-
-    // Gross Commitment (Slab based on Gross Count)
-    const grossCount = dsrCount + mnpCount;
-    const slabInfo = getSlabInfo(grossCount);
-    const slabRate = slabInfo.rate;
-    const grossCommitmentAmount = mnpCount * slabRate;
-    
-    document.getElementById('grossCount').value = grossCount;
-    document.getElementById('grossAmount').value = grossCommitmentAmount.toLocaleString('en-IN');
-    
-    highlightActiveSlab(slabInfo);
-    updateGrossRowStyling(slabInfo, mnpCount);
-
-    // Margin Calculations
-    const tertiaryAmount = lapuTertiary * 0.039;
-    const mnpDaysAmount = (lapuTertiary / 30 * 0.014) * mnpDays;
-    const wifiDaysAmount = (lapuTertiary / 30 * 0.015) * wifiDays;
-    document.getElementById('tertiaryAmount').value = tertiaryAmount.toLocaleString('en-IN', { maximumFractionDigits: 2 });
-    document.getElementById('mnpDaysAmount').value = mnpDaysAmount.toLocaleString('en-IN', { maximumFractionDigits: 2 });
-    document.getElementById('wifiDaysAmount').value = wifiDaysAmount.toLocaleString('en-IN', { maximumFractionDigits: 2 });
-
-    // Additional Items
-    const wifiAmount = wifiCount * 150;
-    const apbAmount = apbCount * 45;
-    const simexAmount = simexCount * 50;
-    document.getElementById('wifiAmount').value = wifiAmount.toLocaleString('en-IN');
-    document.getElementById('apbAmount').value = apbAmount.toLocaleString('en-IN');
-    document.getElementById('simexAmount').value = simexAmount.toLocaleString('en-IN');
-
-    // Total Calculation
-    const total = dsrAmount +
-                 mnpAmount +
-                 grossCommitmentAmount + 
-                 wifiAmount + 
-                 apbAmount + 
-                 simexAmount + 
-                 tertiaryAmount + 
-                 mnpDaysAmount + 
-                 wifiDaysAmount;
-    
-    document.getElementById('totalAmount').textContent = `Total Amount Rs. ${Math.round(total).toLocaleString('en-IN')}`;
-}
 
     // =============================================
     // CAMERA CAPTURE HANDLER (iOS COMPATIBLE)
@@ -2104,17 +2098,17 @@ function updateGrossRowStyling(slabInfo, mnpCount) {
     // TIER SELECTION
     // =============================================
     document.querySelectorAll('input[name="tier"]').forEach(radio => {
-    radio.addEventListener('change', function() {
-        selectedTier = this.value;
-        document.body.classList.remove('tier-platinum', 'tier-gold', 'tier-executive');
-        document.querySelectorAll('.tier-btn').forEach(btn => btn.classList.remove('active'));
-        document.body.classList.add(`tier-${this.value}`);
-        this.closest('.tier-btn').classList.add('active');
-        
-        // Recalculate totals when tier changes (for platinum DSR bonus)
-        calculateAll();
+        radio.addEventListener('change', function() {
+            selectedTier = this.value;
+            document.body.classList.remove('tier-platinum', 'tier-gold', 'tier-executive');
+            document.querySelectorAll('.tier-btn').forEach(btn => btn.classList.remove('active'));
+            document.body.classList.add(`tier-${this.value}`);
+            this.closest('.tier-btn').classList.add('active');
+            
+            // Recalculate totals when tier changes (for platinum DSR bonus)
+            calculateAll();
+        });
     });
-});
 
     // =============================================
     // INPUT LISTENERS - Main Calculation
@@ -2262,63 +2256,59 @@ function updateGrossRowStyling(slabInfo, mnpCount) {
         
         // --- 1. VALIDATION FIRST ---
         // Tier validation
-// --- 1. VALIDATION FIRST ---
-
-// Tier validation
-    if (!selectedTier) {
-        alert('Please select a Tier before generating PDF.');
-        return;
-    }
-
-    // Run existing field validations visually
-    const allInputs = document.querySelectorAll('input[type="text"], input[type="number"]');
-    allInputs.forEach(input => input.dispatchEvent(new Event('blur')));
-
-    // 🚫 STOP if any field is marked invalid
-    const invalidField = document.querySelector('input.invalid');
-    if (invalidField) {
-        alert('Please correct the highlighted fields before generating PDF.');
-        invalidField.focus();
-        return;
-    }
-
-    // 🔢 Strict 10-digit validation for specific fields
-    const lapuNo = document.getElementById('lapuNo');
-    const fseContact = document.getElementById('fseContact');
-    const tsmContact = document.getElementById('tsmContact');
-
-    const phoneRegex = /^\d{10}$/;
-
-    if (!phoneRegex.test(lapuNo.value.trim())) {
-        alert('Lapu No must be exactly 10 digits.');
-        lapuNo.classList.add('invalid');
-        lapuNo.focus();
-        return;
-    }
-
-    if (!phoneRegex.test(fseContact.value.trim())) {
-        alert('FSE Contact must be exactly 10 digits.');
-        fseContact.classList.add('invalid');
-        fseContact.focus();
-        return;
-    }
-
-    if (!phoneRegex.test(tsmContact.value.trim())) {
-        alert('TSM/SE Contact must be exactly 10 digits.');
-        tsmContact.classList.add('invalid');
-        tsmContact.focus();
-        return;
-    }
-    // Validate ALL number fields
-    const numberFields = document.querySelectorAll('input[type="number"]:not([readonly])');
-    for (const field of numberFields) {
-        if (field.value === '' || isNaN(field.value)) {
-            alert('Please fill all numeric fields before generating PDF.');
-            field.focus();
-            return; // Stops here if invalid
+        if (!selectedTier) {
+            alert('Please select a Tier before generating PDF.');
+            return;
         }
-    }
 
+        // Run existing field validations visually
+        const allInputs = document.querySelectorAll('input[type="text"], input[type="number"]');
+        allInputs.forEach(input => input.dispatchEvent(new Event('blur')));
+
+        // 🚫 STOP if any field is marked invalid
+        const invalidField = document.querySelector('input.invalid');
+        if (invalidField) {
+            alert('Please correct the highlighted fields before generating PDF.');
+            invalidField.focus();
+            return;
+        }
+
+        // 🔢 Strict 10-digit validation for specific fields
+        const lapuNo = document.getElementById('lapuNo');
+        const fseContact = document.getElementById('fseContact');
+        const tsmContact = document.getElementById('tsmContact');
+
+        const phoneRegex = /^\d{10}$/;
+
+        if (!phoneRegex.test(lapuNo.value.trim())) {
+            alert('Lapu No must be exactly 10 digits.');
+            lapuNo.classList.add('invalid');
+            lapuNo.focus();
+            return;
+        }
+
+        if (!phoneRegex.test(fseContact.value.trim())) {
+            alert('FSE Contact must be exactly 10 digits.');
+            fseContact.classList.add('invalid');
+            fseContact.focus();
+            return;
+        }
+
+        if (!phoneRegex.test(tsmContact.value.trim())) {
+            alert('TSM/SE Contact must be exactly 10 digits.');
+            tsmContact.classList.add('invalid');
+            tsmContact.focus();
+            return;
+        }
+        // Validate ALL number fields
+        const numberFields = document.querySelectorAll('input[type="number"]:not([readonly])');
+        for (const field of numberFields) {
+            if (field.value === '' || isNaN(field.value)) {
+                alert('Please fill all numeric fields before generating PDF.');
+                field.focus();
+                return; // Stops here if invalid
+            }
+        }
         
         // --- 2. GENERATE PDF ---
         const { jsPDF } = window.jspdf;
@@ -2582,26 +2572,23 @@ function updateGrossRowStyling(slabInfo, mnpCount) {
         
         yPos = addSectionTitle('MARGIN CALCULATIONS', yPos);
         yPos = addThreeColumnRow('Item', 'Value', 'Amount (Rs.)', yPos, true);
-        yPos = addThreeColumnRow('Lapu Tertiary (3.9%)', document.getElementById('lapuTertiary').value || '0', document.getElementById('tertiaryAmount').value || '0', yPos);
-        yPos = addThreeColumnRow('MNP Days (1.4%)', document.getElementById('mnpDays').value || '0', document.getElementById('mnpDaysAmount').value || '0', yPos);
-        yPos = addThreeColumnRow('WiFi Days (1.5%)', document.getElementById('wifiDays').value || '0', document.getElementById('wifiDaysAmount').value || '0', yPos);
+        yPos = addThreeColumnRow('Lapu Tertiary (3%)', document.getElementById('lapuTertiary').value || '0', document.getElementById('tertiaryAmount').value || '0', yPos);
+        yPos = addThreeColumnRow('MNP Days (1.40%)', document.getElementById('mnpDays').value || '0', document.getElementById('mnpDaysAmount').value || '0', yPos);
+        yPos = addThreeColumnRow('WiFi Days (1.50%)', document.getElementById('wifiDays').value || '0', document.getElementById('wifiDaysAmount').value || '0', yPos);
         yPos += 3;
         
         yPos = addSectionTitle('ADDITIONAL ITEMS', yPos);
         yPos = addThreeColumnRow('Item', 'Count', 'Amount (Rs.)', yPos, true);
         yPos = addThreeColumnRow('WIFI (Rs.150)', document.getElementById('wifiCount').value || '0', document.getElementById('wifiAmount').value || '0', yPos);
         yPos = addThreeColumnRow('APB SBA (Rs.45)', document.getElementById('apbCount').value || '0', document.getElementById('apbAmount').value || '0', yPos);
-        yPos = addThreeColumnRow('SIMEX (Rs.50)', document.getElementById('simexCount').value || '0', document.getElementById('simexAmount').value || '0', yPos);
+        yPos = addThreeColumnRow('SIM SWAP (Rs.50)', document.getElementById('simexCount').value || '0', document.getElementById('simexAmount').value || '0', yPos);
         yPos += 3;
-
 
         yPos = addSectionTitle('OTF CALCULATIONS', yPos);
         yPos = addThreeColumnRow('Item', 'Count', 'Amount (Rs.)', yPos, true);
         yPos = addThreeColumnRow('DSR OTF (Rs.135)', document.getElementById('dsrCount').value || '0', document.getElementById('dsrAmount').value || '0', yPos);
         yPos = addThreeColumnRow('MNP OTF (Rs.235)', document.getElementById('mnpCount').value || '0', document.getElementById('mnpAmount').value || '0', yPos);
         yPos = addGrossCommitmentRow('GROSS COMMITMENT(DTR-Slab Incentive)', document.getElementById('grossCount').value || '0', document.getElementById('grossAmount').value || '0', yPos);
-        
-        
         
         yPos = addTotalBox(document.getElementById('totalAmount').textContent || 'Total Amount Rs. 0', yPos);
         addPageFooter(1, 2);
