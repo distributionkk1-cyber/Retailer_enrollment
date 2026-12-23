@@ -837,6 +837,7 @@
             <tr><td class="left">WIFI</td><td><input type="number" id="wifiCount" placeholder="0" min="0"></td><td><input type="text" id="wifiAmount" readonly class="total-display"></td></tr>
             <tr><td class="left">APB SBA</td><td><input type="number" id="apbCount" placeholder="0" min="0"></td><td><input type="text" id="apbAmount" readonly class="total-display"></td></tr>
             <tr><td class="left">SIM SWAP</td><td><input type="number" id="simexCount" placeholder="0" min="0"></td><td><input type="text" id="simexAmount" readonly class="total-display"></td></tr>
+            <tr><td class="left">DTH</td><td><input type="number" id="dthCount" placeholder="0" min="0"></td><td><input type="text" id="dthAmount" readonly class="total-display"></td></tr>
         </table>
 
         <!-- Margin Scheme -->
@@ -1311,13 +1312,8 @@ function calculateDeviceShare() {
     const deviceShareInput = document.getElementById('deviceShare');
 
     if (jioTotal === 0) {
-        if (airtelGross > 0) {
-            deviceShareInput.value = '∞ (No JIO)';
-            deviceShareInput.style.setProperty('color', '#28a745', 'important');
-        } else {
-            deviceShareInput.value = '';
-            deviceShareInput.style.setProperty('color', '#888', 'important');
-        }
+        deviceShareInput.value = '0%';
+        deviceShareInput.style.setProperty('color', '#888', 'important');
         return;
     }
 
@@ -1463,6 +1459,7 @@ function updateGrossRowStyling(slabInfo, mnpCount) {
     const wifiCount = parseInt(document.getElementById('wifiCount').value) || 0;
     const apbCount = parseInt(document.getElementById('apbCount').value) || 0;
     const simexCount = parseInt(document.getElementById('simexCount').value) || 0;
+    const dthCount = parseInt(document.getElementById('dthCount').value) || 0;
     const lapuTertiary = parseInt(document.getElementById('lapuTertiary').value) || 0;
     const mnpDays = parseInt(document.getElementById('mnpDays').value) || 0;
     const wifiDays = parseInt(document.getElementById('wifiDays').value) || 0;
@@ -1500,7 +1497,7 @@ function updateGrossRowStyling(slabInfo, mnpCount) {
     updateGrossRowStyling(slabInfo, mnpCount);
 
     // Margin Calculations
-    const tertiaryAmount = lapuTertiary * 0.003;
+    const tertiaryAmount = lapuTertiary * 0.03;
     const mnpDaysAmount = (lapuTertiary / 30 * 0.014) * mnpDays;
     const wifiDaysAmount = (lapuTertiary / 30 * 0.015) * wifiDays;
     document.getElementById('tertiaryAmount').value = tertiaryAmount.toLocaleString('en-IN', { maximumFractionDigits: 2 });
@@ -1511,9 +1508,11 @@ function updateGrossRowStyling(slabInfo, mnpCount) {
     const wifiAmount = wifiCount * 150;
     const apbAmount = apbCount * 45;
     const simexAmount = simexCount * 50;
+    const dthAmount = dthCount * 500;
     document.getElementById('wifiAmount').value = wifiAmount.toLocaleString('en-IN');
     document.getElementById('apbAmount').value = apbAmount.toLocaleString('en-IN');
     document.getElementById('simexAmount').value = simexAmount.toLocaleString('en-IN');
+    document.getElementById('dthAmount').value = dthAmount.toLocaleString('en-IN');
 
     // Total Calculation
     const total = dsrAmount +
@@ -1522,6 +1521,7 @@ function updateGrossRowStyling(slabInfo, mnpCount) {
                  wifiAmount + 
                  apbAmount + 
                  simexAmount + 
+                 dthAmount +
                  tertiaryAmount + 
                  mnpDaysAmount + 
                  wifiDaysAmount;
@@ -1550,7 +1550,7 @@ function updateGrossRowStyling(slabInfo, mnpCount) {
     // =============================================
     // INPUT LISTENERS - Main Calculation
     // =============================================
-    ['dsrCount', 'mnpCount', 'wifiCount', 'apbCount', 'simexCount', 'lapuTertiary', 'mnpDays', 'wifiDays'].forEach(id => {
+    ['dsrCount', 'mnpCount', 'wifiCount', 'apbCount', 'simexCount', 'dthCount', 'lapuTertiary', 'mnpDays', 'wifiDays'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.addEventListener('input', calculateAll);
     });
@@ -1601,6 +1601,8 @@ function updateGrossRowStyling(slabInfo, mnpCount) {
             apbAmount: document.getElementById('apbAmount').value || '0',
             simexCount: document.getElementById('simexCount').value || '0',
             simexAmount: document.getElementById('simexAmount').value || '0',
+            dthCount: document.getElementById('dthCount').value || '0',
+            dthAmount: document.getElementById('dthAmount').value || '0',
             totalAmount: document.getElementById('totalAmount').textContent.replace('Total Amount Rs. ', ''),
             tier: selectedTier || '',
             retailerType: getTierDisplayName(),
@@ -2047,6 +2049,7 @@ function updateGrossRowStyling(slabInfo, mnpCount) {
         yPos = addThreeColumnRow('WIFI (Rs.150)', document.getElementById('wifiCount').value || '0', document.getElementById('wifiAmount').value || '0', yPos);
         yPos = addThreeColumnRow('APB SBA (Rs.45)', document.getElementById('apbCount').value || '0', document.getElementById('apbAmount').value || '0', yPos);
         yPos = addThreeColumnRow('SIMEX (Rs.50)', document.getElementById('simexCount').value || '0', document.getElementById('simexAmount').value || '0', yPos);
+        yPos = addThreeColumnRow('DTH (Rs.500)', document.getElementById('dthCount').value || '0', document.getElementById('dthAmount').value || '0', yPos);
         yPos += 3;
 
 
