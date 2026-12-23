@@ -426,87 +426,15 @@
             box-shadow: 0 10px 25px rgba(225, 90, 90, 0.5);
         }
         
-        .photo-section {
-            margin: 10px 0;
-            padding: 10px;
-            background: linear-gradient(135deg, rgba(220, 87, 87, 0.08), rgba(235, 100, 100, 0.05));
-            border-radius: 8px;
-            border: 1px solid rgba(220, 87, 87, 0.15);
-            display: none;
-        }
-        
-        .photo-preview {
-            max-width: 120px;
-            max-height: 120px;
+        .promo-banner {
+            display: block;
+            width: 100%;
+            max-width: 820px;
+            height: auto;
+            margin: 8px auto;
+            object-fit: contain;
+            border: 1px solid rgba(220, 87, 87, 0.2);
             border-radius: 6px;
-            margin: 6px 0;
-            border: 2px solid rgba(220, 87, 87, 0.2);
-            box-shadow: 0 6px 18px rgba(220, 87, 87, 0.15);
-            display: none;
-        }
-        
-        .geo-info {
-            margin-top: 6px;
-            padding: 8px 10px;
-            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(250, 248, 248, 0.95));
-            border-radius: 6px;
-            font-size: 11px;
-            border-left: 3px solid rgba(220, 87, 87, 0.5);
-            display: none;
-            font-weight: 500;
-            color: #5a2020;
-        }
-        
-        .geo-info.exif-source {
-            border-left-color: #28a745;
-        }
-        
-        .geo-info.device-source {
-            border-left-color: #fd7e14;
-        }
-        
-        .geo-info.no-source {
-            border-left-color: #dc3545;
-        }
-        
-        .geo-info small {
-            color: rgba(90, 32, 32, 0.7);
-            font-size: 9px;
-        }
-        
-        .geo-badge {
-            display: inline-block;
-            padding: 2px 6px;
-            border-radius: 4px;
-            font-size: 9px;
-            font-weight: 600;
-            margin-left: 4px;
-            text-transform: uppercase;
-        }
-        
-        .geo-badge.exif {
-            background: linear-gradient(135deg, #28a745, #20c997);
-            color: white;
-        }
-        
-        .geo-badge.device {
-            background: linear-gradient(135deg, #fd7e14, #e67e22);
-            color: white;
-        }
-        
-        .geo-badge.none {
-            background: linear-gradient(135deg, #dc3545, #c82333);
-            color: white;
-        }
-        
-        .geo-badge.ip {
-            background: linear-gradient(135deg, #fd7e14, #e67e22);
-            color: white;
-        }
-        
-        .ip-source {
-            border-left: 3px solid #fd7e14 !important;
-            background: rgba(253, 126, 20, 0.1) !important;
         }
         
         .auto-label { 
@@ -765,14 +693,13 @@
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/exif-js"></script>
 </head>
 <body>
     <!-- Loading Overlay -->
     <div class="loading-overlay" id="loadingOverlay">
         <div class="loading-spinner"></div>
-        <div class="loading-text" id="loadingText">📍 Extracting GPS from photo...</div>
-        <div class="loading-subtext" id="loadingSubtext">Please wait while we read location data</div>
+        <div class="loading-text" id="loadingText">Preparing your PDF...</div>
+        <div class="loading-subtext" id="loadingSubtext">Please wait</div>
     </div>
 
     <div class="container">
@@ -802,6 +729,16 @@
                     </td>
                 </tr>
                 <tr>
+                    <td class="left">Retailer WhatsApp No</td>
+                    <td>
+                        <div class="input-wrapper">
+                            <input type="tel" id="whatsappNo" placeholder="10-digit WhatsApp number" maxlength="10" data-validation="phone" inputmode="numeric">
+                            <div class="input-hint">Optional, 10 digits</div>
+                            <div class="error-message" id="whatsappNo-error">Enter valid 10-digit number</div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
                     <td class="left">FSE Contact<span class="required-star">*</span></td>
                     <td>
                         <div class="input-wrapper">
@@ -827,11 +764,11 @@
         <div class="tier-section">
             <label class="tier-btn tier-platinum">
                 <input type="radio" name="tier" id="chckPlat" value="platinum">
-                <span>Platinum</span>
+                <span>C75</span>
             </label>
             <label class="tier-btn tier-gold">
                 <input type="radio" name="tier" id="chckGold" value="gold">
-                <span>Gold</span>
+                <span>Non C75</span>
             </label>
             <!-- <label class="tier-btn tier-executive">
                 <input type="radio" name="tier" id="chckExec" value="executive">
@@ -857,10 +794,10 @@
 
             </tr>
             <tr>
-                <td><input type="number" id="viMnp" placeholder="0" min="0"></td>
-                <td><input type="number" id="viDsr" placeholder="0" min="0"></td>
                 <td><input type="number" id="jioMnp" placeholder="0" min="0"></td>
                 <td><input type="number" id="jioDsr" placeholder="0" min="0"></td>
+                <td><input type="number" id="viMnp" placeholder="0" min="0"></td>
+                <td><input type="number" id="viDsr" placeholder="0" min="0"></td>
             </tr>
         </table>
     </div>
@@ -900,6 +837,7 @@
             <tr><td class="left">WIFI</td><td><input type="number" id="wifiCount" placeholder="0" min="0"></td><td><input type="text" id="wifiAmount" readonly class="total-display"></td></tr>
             <tr><td class="left">APB SBA</td><td><input type="number" id="apbCount" placeholder="0" min="0"></td><td><input type="text" id="apbAmount" readonly class="total-display"></td></tr>
             <tr><td class="left">SIM SWAP</td><td><input type="number" id="simexCount" placeholder="0" min="0"></td><td><input type="text" id="simexAmount" readonly class="total-display"></td></tr>
+            <tr><td class="left">DTH</td><td><input type="number" id="dthCount" placeholder="0" min="0"></td><td><input type="text" id="dthAmount" readonly class="total-display"></td></tr>
         </table>
 
         <!-- Margin Scheme -->
@@ -921,6 +859,7 @@
                 <tr class="section-title"><td colspan="3">NEW CUSTOMER AQUICISITION</td></tr>
                 <tr><th>FRC</th><th>Non-MNP</th><th>MNP</th></tr>
                 <tr><td>349</td><td>135</td><td>235</td></tr>
+                <tr><td>399</td><td>130 (10 + 120)</td><td>260</td></tr>
                 <tr><td colspan="3" style="text-align: center; font-weight: 600;">SIM SWAP – Rs.50 Per SIM SWAP</td></tr>
             </table>
         </div>
@@ -931,7 +870,7 @@
                 <tr class="section-title"><td colspan="3">COMMITMENT & COMMISSION</td></tr>
 
                 <tr><th>Items</th><th>Count</th><th>Amount</th></tr>
-                <tr><td class="left"><span id="dsrLabel">DSR OTF - Rs.135</span></td><td><input type="number" id="dsrCount" placeholder="0" min="0"></td><td><input type="text" id="dsrAmount" readonly class="total-display"></td></tr>
+                <tr><td class="left"><span id="dsrLabel">Non MNP OTF - Rs.135</span></td><td><input type="number" id="dsrCount" placeholder="0" min="0"></td><td><input type="text" id="dsrAmount" readonly class="total-display"></td></tr>
                 <tr><td class="left">MNP OTF - Rs.235</td><td><input type="number" id="mnpCount" placeholder="0" min="0"></td><td><input type="text" id="mnpAmount" readonly class="total-display"></td></tr>
                 <tr class="gross-row slab-highlight" id="grossRow">
                     <td class="left">GROSS COMMITMENT & COMMISSION(DTR-Slab Incentive)</td>
@@ -955,6 +894,7 @@
         </div>
 
         <div class="total-amount" id="totalAmount">Total Amount Rs. 0</div>
+        <img id="promoBanner" class="promo-banner" src="./6332468415536238266 (1).jpg" alt="">
 
         
         <!-- HIDDEN SECTIONS START (Targets & Slab Table) -->
@@ -985,22 +925,14 @@
         <!-- HIDDEN SECTIONS END -->
 
 
-        <!-- Photo & Geo Section -->
-        <div class="photo-section" id="photoSection">
-            <img id="photoPreview" class="photo-preview" alt="Captured Photo">
-            <div id="geoInfo" class="geo-info"></div>
-            <div id="debugInfo" class="debug-info"></div>
-        </div>
         <input type="hidden" id="latitude">
         <input type="hidden" id="longitude">
         <input type="hidden" id="locAccuracy">
-        <span id="locationStatus" style="display:none;"></span>
         
         <!-- Action Buttons -->
         <div class="action-buttons">
             <button id="pdfBtn" class="btn photo-btn">Download & Share PDF</button>
-            <button id="captureBtn" disabled class="btn photo-btn">Capture Photo</button>
-            <button id="submitBtn" disabled class="btn photo-btn">Submit Data</button>
+            <button id="submitBtn" class="btn photo-btn">Submit Data</button>
             
         </div>
     </div>
@@ -1009,20 +941,17 @@
     // =============================================
     //  CONFIGURATION & GLOBALS
     // =============================================
-    const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxOeJR1nBbMWZairQh6RrmxkOKmnQyZEnWUwUlQ72VJ9cQ0TmKLlBd0bedcW9K4sRmRLw/exec';
+    const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyvf9l6G_ybXvOAg1mVb3PQlAvGaTrsZrzN56if97JiKUlGAzVd5SLvPIeR7gm61-q_2g/exec';
     
-    let capturedPhoto = null;
     let geoLocation = null;
     let geoSource = null;
     let geoAccuracy = null;
-    let photoTimestamp = null;
     let selectedTier = null;
-    let originalFile = null;
 
-    function checkReadyForSubmit() {
-        document.getElementById('submitBtn').disabled = !(
-            capturedPhoto && geoLocation
-        );
+    function getTierDisplayName() {
+        if (selectedTier === 'platinum') return 'C75';
+        if (selectedTier === 'gold') return 'Non C75';
+        return selectedTier ? selectedTier.toUpperCase() : '';
     }
 
     // =============================================
@@ -1105,7 +1034,7 @@
         let allValid = true;
 
         requiredFields.forEach(field => {
-            const input = document.getElementById(field.id);
+            const input = document.ById(field.id);
             if (input) {
                 const value = input.value.trim();
                 const isValid = validateField(input);
@@ -1297,6 +1226,17 @@
                 }
             });
         }
+
+        const whatsappNo = document.getElementById('whatsappNo');
+        if (whatsappNo) {
+            restrictToNumbers(whatsappNo);
+            whatsappNo.addEventListener('blur', () => validateField(whatsappNo));
+            whatsappNo.addEventListener('input', () => {
+                if (whatsappNo.classList.contains('invalid') || whatsappNo.value.length === 10) {
+                    validateField(whatsappNo);
+                }
+            });
+        }
     }
 
     // =============================================
@@ -1312,48 +1252,6 @@
         document.body.appendChild(toast);
         
         setTimeout(() => toast.remove(), duration);
-    }
-
-    // =============================================
-    // DEVICE DETECTION
-    // =============================================
-    function getDeviceInfo() {
-        const ua = navigator.userAgent;
-        const isIOS = /iPad|iPhone|iPod/.test(ua) && !window.MSStream;
-        const isAndroid = /Android/.test(ua);
-        const isSafari = /Safari/.test(ua) && !/Chrome/.test(ua) && !/CriOS/.test(ua);
-        const isChrome = /Chrome/.test(ua) || /CriOS/.test(ua);
-        const isIOSChrome = /CriOS/.test(ua);
-        const isIOSSafari = isIOS && isSafari;
-        
-        let iOSVersion = 0;
-        if (isIOS) {
-            const match = ua.match(/OS (\d+)_/);
-            if (match) {
-                iOSVersion = parseInt(match[1], 10);
-            }
-        }
-        
-        const isSecure = window.isSecureContext || 
-                         window.location.protocol === 'https:' || 
-                         window.location.hostname === 'localhost' || 
-                         window.location.hostname === '127.0.0.1';
-        
-        return {
-            isIOS,
-            isAndroid,
-            isSafari,
-            isChrome,
-            isIOSChrome,
-            isIOSSafari,
-            iOSVersion,
-            isMobile: isIOS || isAndroid,
-            userAgent: ua,
-            isSecureContext: isSecure,
-            protocol: window.location.protocol,
-            hostname: window.location.hostname,
-            supportsGeolocation: 'geolocation' in navigator
-        };
     }
 
     // =============================================
@@ -1405,342 +1303,6 @@
         });
     }
 
-    // =============================================
-    // DISPLAY GPS INFO
-    // =============================================
-    function displayGPSInfo(gpsData, source) {
-        const geoInfo = document.getElementById('geoInfo');
-        const photoSection = document.getElementById('photoSection');
-        
-        if (!geoInfo) return;
-        
-        geoInfo.classList.remove('exif-source', 'device-source', 'no-source', 'ip-source');
-        
-        if (source === 'exif' && gpsData) {
-            geoLocation = `${gpsData.latitude}, ${gpsData.longitude}`;
-            geoSource = 'EXIF';
-            geoAccuracy = null;
-            geoInfo.classList.add('exif-source');
-            
-            geoInfo.innerHTML = `
-                <strong>📍 GPS from Photo:</strong> 
-                <span class="geo-badge exif">PHOTO EXIF ✓</span><br><br>
-                <strong>Coordinates:</strong> ${geoLocation}<br>
-                ${gpsData.altitude ? `<strong>Altitude:</strong> ${gpsData.altitude}<br>` : ''}
-                ${gpsData.timestamp ? `<strong>Photo Time:</strong> ${gpsData.timestamp}<br>` : ''}
-                <small>Location extracted directly from photo metadata (${gpsData.method})</small>
-            `;
-            
-        } else if (source === 'device' && gpsData) {
-            geoLocation = `${gpsData.latitude}, ${gpsData.longitude}`;
-            geoSource = gpsData.method || 'Device GPS';
-            geoAccuracy = gpsData.accuracy || null;
-            
-            geoInfo.classList.add('device-source');
-            
-            geoInfo.innerHTML = `
-                <strong>🛰️ GPS Location Captured:</strong>
-                <span class="geo-badge device">GPS LOCKED ✓</span><br><br>
-                <strong>Coordinates:</strong> ${geoLocation}<br>
-                <strong>Accuracy:</strong> ±${gpsData.accuracy}<br>
-                <strong>Time:</strong> ${new Date().toLocaleString('en-IN')}<br>
-                <small>Precise location captured successfully</small>
-            `;
-            
-        } else {
-            geoLocation = null;
-            geoSource = null;
-            geoAccuracy = null;
-            geoInfo.classList.add('no-source');
-            
-            geoInfo.innerHTML = `
-                <strong>📍 Location:</strong>
-                <span class="geo-badge none">NOT CAPTURED</span><br><br>
-                <small> Location not captured.<br>
-                <strong>Please ensure location permission is enabled.</strong></small>
-            `;
-        }
-        
-        geoInfo.style.display = 'block';
-        if (photoSection) {
-            photoSection.style.display = 'block';
-        }
-    }
-
-    // =============================================
-    // EXIF EXTRACTION FUNCTIONS
-    // =============================================
-    function extractGPSFromImage(file) {
-        return new Promise((resolve) => {
-            const device = getDeviceInfo();
-            console.log('Device:', device);
-            
-            if (device.isIOS) {
-                console.log('iOS detected - skipping EXIF extraction');
-                resolve(null);
-                return;
-            }
-            
-            if (typeof EXIF !== 'undefined') {
-                extractWithEXIFJS(file).then(result => {
-                    if (result) {
-                        resolve(result);
-                    } else {
-                        extractManually(file).then(manualResult => {
-                            resolve(manualResult);
-                        });
-                    }
-                }).catch(() => {
-                    extractManually(file).then(manualResult => {
-                        resolve(manualResult);
-                    });
-                });
-            } else {
-                extractManually(file).then(result => {
-                    resolve(result);
-                });
-            }
-        });
-    }
-
-    function extractWithEXIFJS(file) {
-        return new Promise((resolve) => {
-            try {
-                const img = document.createElement('img');
-                const objectUrl = URL.createObjectURL(file);
-                
-                img.onload = function() {
-                    try {
-                        EXIF.getData(img, function() {
-                            try {
-                                const lat = EXIF.getTag(this, 'GPSLatitude');
-                                const latRef = EXIF.getTag(this, 'GPSLatitudeRef');
-                                const lon = EXIF.getTag(this, 'GPSLongitude');
-                                const lonRef = EXIF.getTag(this, 'GPSLongitudeRef');
-                                const altitude = EXIF.getTag(this, 'GPSAltitude');
-                                const dateTime = EXIF.getTag(this, 'DateTimeOriginal') || EXIF.getTag(this, 'DateTime');
-                                
-                                if (lat && lon && latRef && lonRef) {
-                                    const latitude = convertToDecimal(lat, latRef);
-                                    const longitude = convertToDecimal(lon, lonRef);
-                                    
-                                    URL.revokeObjectURL(objectUrl);
-                                    resolve({
-                                        latitude: latitude.toFixed(6),
-                                        longitude: longitude.toFixed(6),
-                                        altitude: altitude ? (altitude.numerator / altitude.denominator).toFixed(1) + 'm' : null,
-                                        timestamp: dateTime || null,
-                                        method: 'EXIF.js'
-                                    });
-                                } else {
-                                    URL.revokeObjectURL(objectUrl);
-                                    resolve(null);
-                                }
-                            } catch (e) {
-                                URL.revokeObjectURL(objectUrl);
-                                resolve(null);
-                            }
-                        });
-                    } catch (e) {
-                        URL.revokeObjectURL(objectUrl);
-                        resolve(null);
-                    }
-                };
-                
-                img.onerror = function() {
-                    URL.revokeObjectURL(objectUrl);
-                    resolve(null);
-                };
-                
-                img.src = objectUrl;
-                
-                setTimeout(() => {
-                    URL.revokeObjectURL(objectUrl);
-                }, 10000);
-                
-            } catch (e) {
-                resolve(null);
-            }
-        });
-    }
-
-    function convertToDecimal(dmsArray, ref) {
-        if (!dmsArray || dmsArray.length < 3) return 0;
-        
-        let degrees, minutes, seconds;
-        
-        if (typeof dmsArray[0] === 'object' && dmsArray[0].numerator !== undefined) {
-            degrees = dmsArray[0].numerator / dmsArray[0].denominator;
-            minutes = dmsArray[1].numerator / dmsArray[1].denominator;
-            seconds = dmsArray[2].numerator / dmsArray[2].denominator;
-        } else {
-            degrees = parseFloat(dmsArray[0]) || 0;
-            minutes = parseFloat(dmsArray[1]) || 0;
-            seconds = parseFloat(dmsArray[2]) || 0;
-        }
-        
-        let decimal = degrees + (minutes / 60) + (seconds / 3600);
-        
-        if (ref === 'S' || ref === 'W') {
-            decimal = -decimal;
-        }
-        
-        return decimal;
-    }
-
-    function extractManually(file) {
-        return new Promise((resolve) => {
-            const reader = new FileReader();
-            
-            reader.onload = function(e) {
-                try {
-                    const buffer = e.target.result;
-                    const view = new DataView(buffer);
-                    
-                    if (view.getUint16(0, false) !== 0xFFD8) {
-                        resolve(null);
-                        return;
-                    }
-                    
-                    let offset = 2;
-                    const length = Math.min(view.byteLength, 65536);
-                    
-                    while (offset < length) {
-                        if (view.getUint8(offset) !== 0xFF) {
-                            offset++;
-                            continue;
-                        }
-                        
-                        const marker = view.getUint8(offset + 1);
-                        
-                        if (marker === 0xE1) {
-                            const exifData = parseEXIFSegment(view, offset + 4);
-                            if (exifData) {
-                                resolve({
-                                    ...exifData,
-                                    method: 'Manual'
-                                });
-                                return;
-                            }
-                        }
-                        
-                        if (marker === 0xD9 || marker === 0xDA) break;
-                        
-                        const segmentLength = view.getUint16(offset + 2, false);
-                        offset += 2 + segmentLength;
-                    }
-                    
-                    resolve(null);
-                } catch (e) {
-                    resolve(null);
-                }
-            };
-            
-            reader.onerror = () => resolve(null);
-            reader.readAsArrayBuffer(file);
-        });
-    }
-
-    function parseEXIFSegment(view, start) {
-        try {
-            if (view.getUint32(start, false) !== 0x45786966) return null;
-            
-            const tiffOffset = start + 6;
-            const littleEndian = view.getUint16(tiffOffset, false) === 0x4949;
-            
-            const ifd0Offset = view.getUint32(tiffOffset + 4, littleEndian) + tiffOffset;
-            
-            const gpsIFDPointer = findTagValue(view, ifd0Offset, 0x8825, littleEndian, tiffOffset);
-            if (!gpsIFDPointer) return null;
-            
-            const gpsOffset = gpsIFDPointer + tiffOffset;
-            return parseGPSData(view, gpsOffset, littleEndian, tiffOffset);
-        } catch (e) {
-            return null;
-        }
-    }
-
-    function findTagValue(view, ifdOffset, tagId, littleEndian, tiffOffset) {
-        try {
-            const entries = view.getUint16(ifdOffset, littleEndian);
-            
-            for (let i = 0; i < entries; i++) {
-                const entryOffset = ifdOffset + 2 + (i * 12);
-                const tag = view.getUint16(entryOffset, littleEndian);
-                
-                if (tag === tagId) {
-                    return view.getUint32(entryOffset + 8, littleEndian);
-                }
-            }
-        } catch (e) {}
-        return null;
-    }
-
-    function parseGPSData(view, gpsOffset, littleEndian, tiffOffset) {
-        try {
-            const entries = view.getUint16(gpsOffset, littleEndian);
-            
-            let lat = null, latRef = null, lon = null, lonRef = null, alt = null;
-            
-            for (let i = 0; i < entries; i++) {
-                const entryOffset = gpsOffset + 2 + (i * 12);
-                const tag = view.getUint16(entryOffset, littleEndian);
-                const valueOffset = view.getUint32(entryOffset + 8, littleEndian);
-                
-                switch (tag) {
-                    case 0x0001:
-                        latRef = String.fromCharCode(view.getUint8(entryOffset + 8));
-                        break;
-                    case 0x0002:
-                        lat = readRational3(view, valueOffset + tiffOffset, littleEndian);
-                        break;
-                    case 0x0003:
-                        lonRef = String.fromCharCode(view.getUint8(entryOffset + 8));
-                        break;
-                    case 0x0004:
-                        lon = readRational3(view, valueOffset + tiffOffset, littleEndian);
-                        break;
-                    case 0x0006:
-                        const num = view.getUint32(valueOffset + tiffOffset, littleEndian);
-                        const den = view.getUint32(valueOffset + tiffOffset + 4, littleEndian);
-                        alt = (num / den).toFixed(1);
-                        break;
-                }
-            }
-            
-            if (lat && lon && latRef && lonRef) {
-                const latitude = dmsToDecimal(lat, latRef);
-                const longitude = dmsToDecimal(lon, lonRef);
-                
-                return {
-                    latitude: latitude.toFixed(6),
-                    longitude: longitude.toFixed(6),
-                    altitude: alt ? alt + 'm' : null
-                };
-            }
-        } catch (e) {}
-        return null;
-    }
-
-    function readRational3(view, offset, littleEndian) {
-        const values = [];
-        for (let i = 0; i < 3; i++) {
-            const num = view.getUint32(offset + (i * 8), littleEndian);
-            const den = view.getUint32(offset + (i * 8) + 4, littleEndian);
-            values.push(num / den);
-        }
-        return values;
-    }
-
-    function dmsToDecimal(dms, ref) {
-        let dd = dms[0] + dms[1] / 60 + dms[2] / 3600;
-        if (ref === 'S' || ref === 'W') dd = -dd;
-        return dd;
-    }
-
-    // =============================================
-    // DEVICE SHARE CALCULATION
-    // =============================================
 function calculateDeviceShare() {
     const airtelGross = parseFloat(document.getElementById('airtelGross').value) || 0;
     const jioMnp = parseFloat(document.getElementById('jioMnp').value) || 0;
@@ -1750,13 +1312,8 @@ function calculateDeviceShare() {
     const deviceShareInput = document.getElementById('deviceShare');
 
     if (jioTotal === 0) {
-        if (airtelGross > 0) {
-            deviceShareInput.value = '∞ (No JIO)';
-            deviceShareInput.style.setProperty('color', '#28a745', 'important');
-        } else {
-            deviceShareInput.value = '';
-            deviceShareInput.style.setProperty('color', '#888', 'important');
-        }
+        deviceShareInput.value = '0%';
+        deviceShareInput.style.setProperty('color', '#888', 'important');
         return;
     }
 
@@ -1902,6 +1459,7 @@ function updateGrossRowStyling(slabInfo, mnpCount) {
     const wifiCount = parseInt(document.getElementById('wifiCount').value) || 0;
     const apbCount = parseInt(document.getElementById('apbCount').value) || 0;
     const simexCount = parseInt(document.getElementById('simexCount').value) || 0;
+    const dthCount = parseInt(document.getElementById('dthCount').value) || 0;
     const lapuTertiary = parseInt(document.getElementById('lapuTertiary').value) || 0;
     const mnpDays = parseInt(document.getElementById('mnpDays').value) || 0;
     const wifiDays = parseInt(document.getElementById('wifiDays').value) || 0;
@@ -1916,9 +1474,9 @@ function updateGrossRowStyling(slabInfo, mnpCount) {
     const dsrLabel = document.getElementById('dsrLabel');
     if (dsrLabel) {
         if (selectedTier === 'platinum') {
-            dsrLabel.innerHTML = 'DSR OTF - Rs.135 <span style="color: #B48282; font-weight: bold;">+ Rs.25</span>';
+            dsrLabel.innerHTML = 'Non MNP OTF - Rs.135 <span style="color: #B48282; font-weight: bold;">+ Rs.25</span>';
         } else {
-            dsrLabel.textContent = 'DSR OTF - Rs.135';
+            dsrLabel.textContent = 'Non MNP - Rs.135';
         }
     }
     
@@ -1939,7 +1497,7 @@ function updateGrossRowStyling(slabInfo, mnpCount) {
     updateGrossRowStyling(slabInfo, mnpCount);
 
     // Margin Calculations
-    const tertiaryAmount = lapuTertiary * 0.039;
+    const tertiaryAmount = lapuTertiary * 0.03;
     const mnpDaysAmount = (lapuTertiary / 30 * 0.014) * mnpDays;
     const wifiDaysAmount = (lapuTertiary / 30 * 0.015) * wifiDays;
     document.getElementById('tertiaryAmount').value = tertiaryAmount.toLocaleString('en-IN', { maximumFractionDigits: 2 });
@@ -1950,9 +1508,11 @@ function updateGrossRowStyling(slabInfo, mnpCount) {
     const wifiAmount = wifiCount * 150;
     const apbAmount = apbCount * 45;
     const simexAmount = simexCount * 50;
+    const dthAmount = dthCount * 500;
     document.getElementById('wifiAmount').value = wifiAmount.toLocaleString('en-IN');
     document.getElementById('apbAmount').value = apbAmount.toLocaleString('en-IN');
     document.getElementById('simexAmount').value = simexAmount.toLocaleString('en-IN');
+    document.getElementById('dthAmount').value = dthAmount.toLocaleString('en-IN');
 
     // Total Calculation
     const total = dsrAmount +
@@ -1961,6 +1521,7 @@ function updateGrossRowStyling(slabInfo, mnpCount) {
                  wifiAmount + 
                  apbAmount + 
                  simexAmount + 
+                 dthAmount +
                  tertiaryAmount + 
                  mnpDaysAmount + 
                  wifiDaysAmount;
@@ -1968,137 +1529,7 @@ function updateGrossRowStyling(slabInfo, mnpCount) {
     document.getElementById('totalAmount').textContent = `Total Amount Rs. ${Math.round(total).toLocaleString('en-IN')}`;
 }
 
-    // =============================================
-    // CAMERA CAPTURE HANDLER (iOS COMPATIBLE)
-    // =============================================
-    async function handleCameraCapture() {
-        const device = getDeviceInfo();
-        const loading = document.getElementById('loadingOverlay');
-        const loadingText = document.getElementById('loadingText');
-        const loadingSubtext = document.getElementById('loadingSubtext');
-        
-        // ========== iOS FIX: Open camera FIRST (synchronously) ==========
-        const input = document.createElement('input');
-        input.type = 'file';
-        input.accept = 'image/*';
-        
-        if (device.isIOS) {
-            input.setAttribute('capture', 'camera');
-        } else if (device.isMobile) {
-            input.setAttribute('capture', 'environment');
-        }
-        
-        input.style.cssText = 'position:fixed;top:0;left:0;opacity:0;pointer-events:none;';
-        document.body.appendChild(input);
-        
-        // Handle file selection
-        input.onchange = async function() {
-            if (!this.files || !this.files[0]) {
-                if (input.parentNode) document.body.removeChild(input);
-                return;
-            }
-            
-            const file = this.files[0];
-            originalFile = file;
-            
-            // ========== NOW get location (after camera) ==========
-            loading.style.display = 'flex';
-            loadingText.textContent = '📍 Getting your location...';
-            loadingSubtext.textContent = 'Please wait...';
-            
-            let locationData = null;
-            try {
-                locationData = await getPreciseLocationPromise();
-            } catch (locError) {
-                console.error('Location error:', locError);
-                // Continue without location
-            }
-            
-            // ========== Process photo ==========
-            loadingText.textContent = '📸 Processing photo...';
-            loadingSubtext.textContent = 'Almost done...';
-            
-            // Check if photo is from gallery
-            const fileTime = file.lastModified;
-            const currentTime = Date.now();
-            const timeDiff = currentTime - fileTime;
-            
-            if (timeDiff > 120000) {
-                loading.style.display = 'none';
-                const usePhoto = confirm(
-                    '⚠️ This photo appears to be from your gallery.\n\n' +
-                    'For accurate tracking, please capture a NEW photo.\n\n' +
-                    'Click OK to use this photo anyway, or Cancel to take a new one.'
-                );
-                if (!usePhoto) {
-                    if (input.parentNode) document.body.removeChild(input);
-                    return;
-                }
-                loading.style.display = 'flex';
-            }
-            
-            // Read the file
-            const reader = new FileReader();
-            
-            reader.onload = async function(e) {
-                capturedPhoto = e.target.result;
-                photoTimestamp = new Date().toLocaleString('en-IN');
-                
-                const photoPreview = document.getElementById('photoPreview');
-                photoPreview.src = capturedPhoto;
-                photoPreview.style.display = 'block';
-                document.getElementById('photoSection').style.display = 'block';
-                
-                // Try to extract EXIF GPS (skip on iOS)
-                let exifGPS = null;
-                if (!device.isIOS) {
-                    exifGPS = await extractGPSFromImage(file);
-                }
-                
-                // Priority: Device GPS > EXIF GPS
-                if (locationData) {
-                    displayGPSInfo(locationData, 'device');
-                } else if (exifGPS) {
-                    displayGPSInfo(exifGPS, 'exif');
-                } else {
-                    displayGPSInfo(null, null);
-                }
-                
-                loading.style.display = 'none';
-                
-                const successMsg = locationData 
-                    ? '📸 Photo + GPS captured!' 
-                    : '📸 Photo captured (no GPS)';
-                showToast(successMsg, 'success', 3000);
-                
-                // Enable Submit button after photo capture
-                document.getElementById('submitBtn').disabled = false;
-                
-                // Cleanup
-                if (input.parentNode) document.body.removeChild(input);
-            };
-            
-            reader.onerror = function() {
-                loading.style.display = 'none';
-                showToast('❌ Error reading image file', 'error');
-                if (input.parentNode) document.body.removeChild(input);
-            };
-            
-            reader.readAsDataURL(file);
-        };
-        
-        // ========== MUST be synchronous - no await before this! ==========
-        input.click();
-    }
 
-    // =============================================
-    // CAMERA CAPTURE BUTTON EVENT
-    // =============================================
-    document.getElementById('captureBtn').addEventListener('click', function(e) {
-        e.preventDefault();
-        e.stopPropagation();
-        handleCameraCapture();
-    });
 
     // =============================================
     // TIER SELECTION
@@ -2119,7 +1550,7 @@ function updateGrossRowStyling(slabInfo, mnpCount) {
     // =============================================
     // INPUT LISTENERS - Main Calculation
     // =============================================
-    ['dsrCount', 'mnpCount', 'wifiCount', 'apbCount', 'simexCount', 'lapuTertiary', 'mnpDays', 'wifiDays'].forEach(id => {
+    ['dsrCount', 'mnpCount', 'wifiCount', 'apbCount', 'simexCount', 'dthCount', 'lapuTertiary', 'mnpDays', 'wifiDays'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.addEventListener('input', calculateAll);
     });
@@ -2149,6 +1580,7 @@ function updateGrossRowStyling(slabInfo, mnpCount) {
         return {
             outletName: document.getElementById('outletName').value || '',
             lapuNo: document.getElementById('lapuNo').value || '',
+            whatsappNo: document.getElementById('whatsappNo').value || '',
             fseContact: document.getElementById('fseContact').value || '',
             tsmContact: document.getElementById('tsmContact').value || '',
             dsrCount: document.getElementById('dsrCount').value || '0',
@@ -2169,8 +1601,11 @@ function updateGrossRowStyling(slabInfo, mnpCount) {
             apbAmount: document.getElementById('apbAmount').value || '0',
             simexCount: document.getElementById('simexCount').value || '0',
             simexAmount: document.getElementById('simexAmount').value || '0',
+            dthCount: document.getElementById('dthCount').value || '0',
+            dthAmount: document.getElementById('dthAmount').value || '0',
             totalAmount: document.getElementById('totalAmount').textContent.replace('Total Amount Rs. ', ''),
             tier: selectedTier || '',
+            retailerType: getTierDisplayName(),
             dsrTarget: document.getElementById('dsrTarget').value || '0',
             mnpTarget: document.getElementById('mnpTarget').value || '0',
             totalTarget: document.getElementById('totalTarget').value || '0',
@@ -2186,8 +1621,6 @@ function updateGrossRowStyling(slabInfo, mnpCount) {
             geoLocation: geoLocation || '',
             geoSource: geoSource || '',
             geoAccuracy: geoAccuracy || '',
-            photoTimestamp: photoTimestamp || '',
-            photoBase64: capturedPhoto || '',
             userAgent: navigator.userAgent,
             submissionTime: new Date().toISOString()
         };
@@ -2196,56 +1629,54 @@ function updateGrossRowStyling(slabInfo, mnpCount) {
     // =============================================
     // SUBMIT TO GOOGLE SHEETS
     // =============================================
-    document.getElementById('submitBtn').addEventListener('click', async function() {
-        if (!capturedPhoto) {
-            showToast('⚠️ Please capture a photo before submitting!', 'warning', 4000);
-            return;
-        }
-        
-        if (!geoLocation) {
-            showToast('⚠️ Location not captured. Please try capturing photo again!', 'warning', 4000);
-            return;
-        }
-        
-        if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL === 'YOUR_GOOGLE_SCRIPT_URL_HERE') {
-            const data = collectFormData();
-            alert(`✅ ENROLLMENT DATA READY!\n\n...`);
-            return;
-        }
-        
-        const submitBtn = document.getElementById('submitBtn');
-        const loading = document.getElementById('loadingOverlay');
-        const loadingText = document.getElementById('loadingText');
-        const loadingSubtext = document.getElementById('loadingSubtext');
-        
-        submitBtn.disabled = true;
-        submitBtn.textContent = '⏳ Submitting...';
-        loading.style.display = 'flex';
-        loadingText.textContent = '📤 Submitting Data to Server...';
-        
+   document.getElementById('submitBtn').addEventListener('click', async function() {
+    const submitBtn = document.getElementById('submitBtn');
+    const loading = document.getElementById('loadingOverlay');
+    const loadingText = document.getElementById('loadingText');
+    const loadingSubtext = document.getElementById('loadingSubtext');
+    
+    submitBtn.disabled = true;
+    submitBtn.textContent = '⏳ Submitting...';
+    loading.style.display = 'flex';
+    loadingText.textContent = '📤 Submitting Data to Server...';
+    
+    try {
+        const formData = collectFormData();
+        const response = await fetch(GOOGLE_SCRIPT_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain' },
+            body: JSON.stringify(formData)
+        });
+        const responseText = await response.text();
+        let result;
         try {
-            const formData = collectFormData();
-            await fetch(GOOGLE_SCRIPT_URL, {
-                method: 'POST',
-                mode: 'no-cors',
-                headers: { 'Content-Type': 'text/plain' },
-                body: JSON.stringify(formData)
-            });
-            
-            loading.style.display = 'none';
-            submitBtn.disabled = false;
-            submitBtn.textContent = '✅ Submitted!';
-            showToast(`✅ Enrollment submitted successfully!`, 'success', 6000);
-            
-            setTimeout(() => { submitBtn.textContent = 'Submit Data'; }, 3000);
-        } catch (error) {
-            loading.style.display = 'none';
-            submitBtn.disabled = false;
-            submitBtn.textContent = 'Submit Data';
-            showToast('❌ Error submitting. Please try again.', 'error');
+            result = JSON.parse(responseText);
+        } catch (parseError) {
+            if (response.url.includes('accounts.google.com') || /^\s*</.test(responseText)) {
+                throw new Error('Apps Script returned a Google sign-in page. Redeploy the web app with Execute as: Me and Who has access: Anyone, then use its /exec URL.');
+            }
+            throw new Error('Apps Script returned an invalid response. Check the deployed version and execution logs.');
         }
-    });
-
+        if (!response.ok || result.result !== 'success') {
+            throw new Error(result.message || `Server returned HTTP ${response.status}.`);
+        }
+        
+        loading.style.display = 'none';
+        submitBtn.disabled = false;
+        submitBtn.textContent = '✅ Submitted!';
+        showToast(`✅ Saved to Server successfully!`, 'success', 5000);
+        if (result.photoWarning) {
+            showToast(`⚠️ Record saved, but photo upload failed: ${result.photoWarning}`, 'warning', 8000);
+        }
+        
+        setTimeout(() => { submitBtn.textContent = 'Submit Data'; }, 3000);
+    } catch (error) {
+        loading.style.display = 'none';
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Submit Data';
+        showToast(`❌ Save failed: ${error.message || 'Please try again.'}`, 'error', 8000);
+    }
+});
     function autoCalcTotalTarget() {
         const dsr = parseInt(document.getElementById('dsrTarget').value) || 0;
         const mnp = parseInt(document.getElementById('mnpTarget').value) || 0;
@@ -2319,6 +1750,31 @@ function updateGrossRowStyling(slabInfo, mnpCount) {
         }
     }
 
+        const pdfButton = document.getElementById('pdfBtn');
+        const loading = document.getElementById('loadingOverlay');
+        const loadingText = document.getElementById('loadingText');
+        const loadingSubtext = document.getElementById('loadingSubtext');
+        pdfButton.disabled = true;
+        loadingText.textContent = 'Getting your location...';
+        loadingSubtext.textContent = 'Please allow location access to include GPS coordinates in the PDF.';
+        loading.style.display = 'flex';
+        geoLocation = null;
+        geoSource = null;
+        geoAccuracy = null;
+        try {
+            await getPreciseLocationPromise();
+        } catch (error) {
+            console.error('Could not fetch location for PDF:', error);
+            showToast('Location could not be fetched. The PDF will show location as unavailable.', 'warning', 6000);
+        } finally {
+            loading.style.display = 'none';
+            pdfButton.disabled = false;
+        }
+
+        const periodLabel = new Intl.DateTimeFormat('en-IN', {
+            month: 'long',
+            year: 'numeric'
+        }).format(new Date());
         
         // --- 2. GENERATE PDF ---
         const { jsPDF } = window.jspdf;
@@ -2384,7 +1840,7 @@ function updateGrossRowStyling(slabInfo, mnpCount) {
             pdf.setFont('helvetica', 'normal');
             pdf.text(subtitle, pageWidth / 2, 17, { align: 'center' });
             if (selectedTier) {
-                const badgeText = selectedTier.toUpperCase();
+                const badgeText = getTierDisplayName();
                 const badgeWidth = 28;
                 pdf.setFillColor(...palette.badge);
                 pdf.roundedRect(pageWidth - margin - badgeWidth, 5, badgeWidth, 8, 2, 2, 'F');
@@ -2572,17 +2028,31 @@ function updateGrossRowStyling(slabInfo, mnpCount) {
         }
         
         // --- PAGE 1 CONTENT ---
-        yPos = addLuxuryHeader('RETAILER ENROLLMENT SHEET', 'February 2025', yPos);
+        yPos = addLuxuryHeader('RETAILER ENROLLMENT SHEET', periodLabel, yPos);
         yPos = addSectionTitle('RETAILER INFORMATION', yPos);
         yPos = addTableRow('Outlet Name', document.getElementById('outletName').value || '-', yPos);
         yPos = addTableRow('Lapu No', document.getElementById('lapuNo').value || '-', yPos);
+        yPos = addTableRow('Retailer WhatsApp No', document.getElementById('whatsappNo').value || '-', yPos);
         yPos = addTableRow('FSE Contact No', document.getElementById('fseContact').value || '-', yPos);
         yPos = addTableRow('TSM/SE Contact No', document.getElementById('tsmContact').value || '-', yPos);
+        yPos += 3;
+
+        const airtelGrossForPdf = parseFloat(document.getElementById('airtelGross').value) || 0;
+        const jioMnpForPdf = parseFloat(document.getElementById('jioMnp').value) || 0;
+        const jioNonMnpForPdf = parseFloat(document.getElementById('jioDsr').value) || 0;
+        const jioTotalForPdf = jioMnpForPdf + jioNonMnpForPdf;
+        const deviceShareForPdf = jioTotalForPdf === 0
+            ? '0%'
+            : ((airtelGrossForPdf / jioTotalForPdf) * 100).toFixed(2) + '%';
+        yPos = addSectionTitle('DEVICE SHARE', yPos);
+        yPos = addTableRow('Airtel 4G Gross', String(airtelGrossForPdf), yPos);
+        yPos = addTableRow('JIO MNP + JIO Non-MNP', String(jioTotalForPdf), yPos);
+        yPos = addTableRow('Device Share %', deviceShareForPdf, yPos);
         yPos += 3;
         
         yPos = addSectionTitle('MARGIN CALCULATIONS', yPos);
         yPos = addThreeColumnRow('Item', 'Value', 'Amount (Rs.)', yPos, true);
-        yPos = addThreeColumnRow('Lapu Tertiary (3.9%)', document.getElementById('lapuTertiary').value || '0', document.getElementById('tertiaryAmount').value || '0', yPos);
+        yPos = addThreeColumnRow('Lapu Tertiary (3%)', document.getElementById('lapuTertiary').value || '0', document.getElementById('tertiaryAmount').value || '0', yPos);
         yPos = addThreeColumnRow('MNP Days (1.4%)', document.getElementById('mnpDays').value || '0', document.getElementById('mnpDaysAmount').value || '0', yPos);
         yPos = addThreeColumnRow('WiFi Days (1.5%)', document.getElementById('wifiDays').value || '0', document.getElementById('wifiDaysAmount').value || '0', yPos);
         yPos += 3;
@@ -2592,6 +2062,7 @@ function updateGrossRowStyling(slabInfo, mnpCount) {
         yPos = addThreeColumnRow('WIFI (Rs.150)', document.getElementById('wifiCount').value || '0', document.getElementById('wifiAmount').value || '0', yPos);
         yPos = addThreeColumnRow('APB SBA (Rs.45)', document.getElementById('apbCount').value || '0', document.getElementById('apbAmount').value || '0', yPos);
         yPos = addThreeColumnRow('SIMEX (Rs.50)', document.getElementById('simexCount').value || '0', document.getElementById('simexAmount').value || '0', yPos);
+        yPos = addThreeColumnRow('DTH (Rs.500)', document.getElementById('dthCount').value || '0', document.getElementById('dthAmount').value || '0', yPos);
         yPos += 3;
 
 
@@ -2604,6 +2075,36 @@ function updateGrossRowStyling(slabInfo, mnpCount) {
         
         
         yPos = addTotalBox(document.getElementById('totalAmount').textContent || 'Total Amount Rs. 0', yPos);
+        const banner = document.getElementById('promoBanner');
+        if (!banner.complete || !banner.naturalWidth) {
+            showToast('Could not load the promotion image from the project root.', 'error', 6000);
+            return;
+        }
+        const bannerCanvas = document.createElement('canvas');
+        bannerCanvas.width = banner.naturalWidth;
+        bannerCanvas.height = banner.naturalHeight;
+        const bannerContext = bannerCanvas.getContext('2d');
+        if (!bannerContext) {
+            showToast('Could not prepare the promotion image for the PDF.', 'error', 6000);
+            return;
+        }
+        bannerContext.drawImage(banner, 0, 0);
+        const bannerData = bannerCanvas.toDataURL('image/jpeg', 0.92);
+        const bannerWidth = 104;
+        const bannerHeight = bannerWidth * banner.naturalHeight / banner.naturalWidth;
+        pdf.addImage(
+            bannerData,
+            'JPEG',
+            (pageWidth - bannerWidth) / 2,
+            yPos,
+            bannerWidth,
+            bannerHeight
+        );
+        yPos += bannerHeight + 2;
+        const locationLabel = geoLocation
+            ? `${geoLocation}${geoAccuracy ? ` (±${geoAccuracy})` : ''}`
+            : 'Not available';
+        yPos = addTableRow('GPS Location', locationLabel, yPos);
         addPageFooter(1, 2);
         
         // --- PAGE 2 CONTENT ---
@@ -2626,7 +2127,7 @@ function updateGrossRowStyling(slabInfo, mnpCount) {
         pdf.setTextColor(...palette.darkText);
         pdf.setFontSize(7);
         pdf.setFont('helvetica', 'normal');
-        const declaration = 'I hereby confirm that all information provided above is accurate and complete. I agree to comply with the terms and conditions of the retailer enrollment program for the February 2025 period.';
+        const declaration = `I hereby confirm that all information provided above is accurate and complete. I agree to comply with the terms and conditions of the retailer enrollment program for the ${periodLabel} period.`;
         const splitDeclaration = pdf.splitTextToSize(declaration, contentWidth - 8);
         pdf.text(splitDeclaration, margin + 4, yPos + 5);
         yPos += 17;
@@ -2651,12 +2152,12 @@ function updateGrossRowStyling(slabInfo, mnpCount) {
             pdf.setTextColor(...palette.darkText);
             pdf.setFontSize(6);
             pdf.setFont('helvetica', 'bold');
-            pdf.text(selectedTier.toUpperCase() + ' TIER ENROLLMENT', pageWidth - margin, yPos + 1, { align: 'right' });
+            pdf.text(getTierDisplayName() + ' TIER ENROLLMENT', pageWidth - margin, yPos + 1, { align: 'right' });
         }
         
         // --- 3. OUTPUT & SHARE ---
         const outlet = document.getElementById('outletName').value || 'Retailer';
-        const tierSuffix = selectedTier ? '_' + selectedTier.toUpperCase() : '';
+        const tierSuffix = selectedTier ? '_' + getTierDisplayName().replace(/\s+/g, '_') : '';
         const dateStr = new Date().toISOString().slice(0, 10);
         const filename = `Enrollment_${outlet.replace(/[^a-zA-Z0-9]/g, '_')}${tierSuffix}_${dateStr}.pdf`;
 
@@ -2673,9 +2174,6 @@ function updateGrossRowStyling(slabInfo, mnpCount) {
             document.body.removeChild(a);
             setTimeout(() => URL.revokeObjectURL(url), 100);
         };
-
-        // Enable Capture Photo button since PDF is generated
-        document.getElementById('captureBtn').disabled = false;
 
         // Try Web Share API with Fallback
         const file = new File([pdfBlob], filename, { type: 'application/pdf' });
@@ -2704,51 +2202,13 @@ function updateGrossRowStyling(slabInfo, mnpCount) {
         initializeValidations();
         calculateAll();
         calculateDeviceShare();
-        const device = getDeviceInfo();
-        displayGPSInfo(null, null);
     });
 
-    // =============================================
-    // SWIFT APP INTEGRATION (iOS App Support)
-    // =============================================
-    ;(function() {
-        window.injectedLocation = null;
-        window.swiftGPSReady = function(lat, lon, acc) {
-            geoLocation = `${parseFloat(lat).toFixed(6)}, ${parseFloat(lon).toFixed(6)}`;
-            geoSource = 'Swift Real GPS';
-            geoAccuracy = `${Math.round(acc)}m`;
-            const geoInfo = document.getElementById('geoInfo');
-            geoInfo.innerHTML = `
-                <strong>Real GPS Locked (via App)</strong><br>
-                <span class="geo-badge device" style="background:#28a745;color:white;padding:4px 8px;border-radius:4px;font-size:11px;">SWIFT GPS ✓</span><br><br>
-                <strong>Coordinates:</strong> ${geoLocation}<br>
-                <strong>Accuracy:</strong> ±${geoAccuracy}<br>
-                <small>100% accurate • Works on HTTP • Used by Airtel/Jio FSEs</small>
-            `;
-            geoInfo.classList.remove('no-source','ip-source');
-            geoInfo.classList.add('device-source');
-            geoInfo.style.display = 'block';
-            document.getElementById('photoSection').style.display = 'block';
-            showToast('Real GPS captured successfully!', 'success', 4000);
-        };
-        const check = setInterval(() => {
-            if (window.injectedLocation) {
-                clearInterval(check);
-                window.swiftGPSReady(
-                    window.injectedLocation.latitude,
-                    window.injectedLocation.longitude,
-                    window.injectedLocation.accuracy
-                );
-            }
-        }, 700);
-        if (/iPhone|iPad|iPod/.test(navigator.userAgent) && !navigator.userAgent.includes('SwiftApp')) {
-            setTimeout(() => {
-                if (!window.injectedLocation && !geoLocation) {
-                    showToast('📍 Tap "Capture Photo" to get GPS + Photo', 'info', 5000);
-                }
-            }, 4000);
-        }
-    })();
 </script>
 </body>
+
 </html>
+
+
+
+
