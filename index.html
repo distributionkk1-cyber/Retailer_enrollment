@@ -794,10 +794,10 @@
 
             </tr>
             <tr>
-                <td><input type="number" id="viMnp" placeholder="0" min="0"></td>
-                <td><input type="number" id="viDsr" placeholder="0" min="0"></td>
                 <td><input type="number" id="jioMnp" placeholder="0" min="0"></td>
                 <td><input type="number" id="jioDsr" placeholder="0" min="0"></td>
+                <td><input type="number" id="viMnp" placeholder="0" min="0"></td>
+                <td><input type="number" id="viDsr" placeholder="0" min="0"></td>
             </tr>
         </table>
     </div>
@@ -2035,6 +2035,19 @@ function updateGrossRowStyling(slabInfo, mnpCount) {
         yPos = addTableRow('Retailer WhatsApp No', document.getElementById('whatsappNo').value || '-', yPos);
         yPos = addTableRow('FSE Contact No', document.getElementById('fseContact').value || '-', yPos);
         yPos = addTableRow('TSM/SE Contact No', document.getElementById('tsmContact').value || '-', yPos);
+        yPos += 3;
+
+        const airtelGrossForPdf = parseFloat(document.getElementById('airtelGross').value) || 0;
+        const jioMnpForPdf = parseFloat(document.getElementById('jioMnp').value) || 0;
+        const jioNonMnpForPdf = parseFloat(document.getElementById('jioDsr').value) || 0;
+        const jioTotalForPdf = jioMnpForPdf + jioNonMnpForPdf;
+        const deviceShareForPdf = jioTotalForPdf === 0
+            ? '0%'
+            : ((airtelGrossForPdf / jioTotalForPdf) * 100).toFixed(2) + '%';
+        yPos = addSectionTitle('DEVICE SHARE', yPos);
+        yPos = addTableRow('Airtel 4G Gross', String(airtelGrossForPdf), yPos);
+        yPos = addTableRow('JIO MNP + JIO Non-MNP', String(jioTotalForPdf), yPos);
+        yPos = addTableRow('Device Share %', deviceShareForPdf, yPos);
         yPos += 3;
         
         yPos = addSectionTitle('MARGIN CALCULATIONS', yPos);
